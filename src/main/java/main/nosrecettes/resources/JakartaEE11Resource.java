@@ -17,4 +17,5 @@ public class JakartaEE11Resource {
                 .ok("ping Jakarta EE")
                 .build();
     }
+    
 }
