@@ -11,20 +11,38 @@
     <head>
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
         <title>Accueil</title>
-        <link rel="stylesheet" href="./assets/style/style.css">
+        <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/style/style.css"/>
     </head>
     <body>
         <h1>Bienvenue sur le site</h1>
-        <h2>Voici les recette :</h2>
-        
-        <div class="articles">
-            <c:forEach items="${requestScope.articles}" var="article" varStatus="status">
-                <article>
-                    <h3><c:out value="Post N°${status.count} | "/> <c:out value="${article.titre}"/></h3>
-                    <p>Article créé le <c:out value="${article.date}"/> par <c:out value="${article.authorBean.name}"/></p>
-                    <p><c:out value="${article.contenu}"/></p>
-                </article>
-            </c:forEach>
+        <h2>Voici les recettes :</h2>
+
+
+        <div class="top">
+            <div class="top1">
+                <h3>Pâtes bolo</h3> 
+                <p>Votes</p>
+                <a href=""/>
+            </div>
+            <div class="top2">
+                <p>TOP2</p>
+            </div>
+            <div class="top3">
+                <p>TOP3</p>
+            </div>
+        </div>
+
+
+
+        <div class="recettes_liste">
+            <div class="gauche">
+
+            </div>
+
+            <div class="droite">
+                DROITE
+            </div>
+
         </div>
     </body>
 </html>
