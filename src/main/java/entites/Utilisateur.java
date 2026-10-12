@@ -1,6 +1,5 @@
 package entites;
 
-import entites.Identifiable;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
@@ -11,7 +10,6 @@ import jakarta.validation.constraints.Size;
  */
 public class Utilisateur implements Identifiable {
 
-    private static final int MIN_NAME_LENGTH = 3;
     private static final int MIN_PW_LENGTH = 3;
     private Integer id;
     @NotBlank(message = "Ce champ est obligatoire")
@@ -20,10 +18,11 @@ public class Utilisateur implements Identifiable {
     @NotBlank(message = "Ce champ est obligatoire")
     @Size(min = MIN_PW_LENGTH, message = "Mot de passe trop court")
     private String password;
-    @Size(min = MIN_NAME_LENGTH, message = "Nom trop court")
-    private String name;
+    private StatutUtilisateur statut;
 
     public Utilisateur() {
+        // Statut actif par défaut lors de la création.
+        statut = StatutUtilisateur.ACTIF;
     }
 
     @Override
@@ -31,7 +30,7 @@ public class Utilisateur implements Identifiable {
         StringBuilder sb = new StringBuilder();
         sb.append("Email :").append(email);
         sb.append(", password :").append(password);
-        sb.append(", name :").append(name);
+        sb.append(", statut : ").append(statut);
         return sb.toString();
     }
 
@@ -59,12 +58,12 @@ public class Utilisateur implements Identifiable {
     public void setPassword(String password) {
         this.password = password;
     }
-
-    public String getName() {
-        return name;
+    
+    public StatutUtilisateur getStatut() {
+        return statut;
     }
-
-    public void setName(String name) {
-        this.name = name;
+    
+    public void setStatut(StatutUtilisateur statut) {
+        this.statut = statut;
     }
 }

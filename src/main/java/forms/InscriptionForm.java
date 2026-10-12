@@ -15,7 +15,6 @@ public final class InscriptionForm extends BaseForm {
     private final String CHAMP_EMAIL = "email";
     private final String CHAMP_MDP = "mdp";
     private final String CHAMP_CONFIRMER = "confirmer";
-    private final String CHAMP_NOM = "pseudo";
             
     /*
     * Méthode centrale de validation du formulaire
@@ -25,12 +24,10 @@ public final class InscriptionForm extends BaseForm {
         String email = getParamValue(request, CHAMP_EMAIL);
         String mdp = getParamValue(request, CHAMP_MDP);
         String confirmer = getParamValue(request, CHAMP_CONFIRMER);
-        String nom = getParamValue(request, CHAMP_NOM);
         // Le bean à retourner
         Utilisateur utilisateur = new Utilisateur();
         utilisateur.setEmail(email);
         utilisateur.setPassword(mdp);
-        utilisateur.setName(nom);
         
         // Verification TD13bis
         var factory = Validation.buildDefaultValidatorFactory();
@@ -38,7 +35,6 @@ public final class InscriptionForm extends BaseForm {
         
         var emailViolation = validator.validateProperty(utilisateur, "email");
         var passwordViolation = validator.validateProperty(utilisateur, "password");
-        var nameViolation = validator.validateProperty(utilisateur, "name");
         
         if (!passwordViolation.isEmpty()) {
             errors.put("mdp",
@@ -69,13 +65,7 @@ public final class InscriptionForm extends BaseForm {
             }
         }
         
-        if(!nameViolation.isEmpty() && (nom != null || !nom.isEmpty())) {
-            errors.put("nom",
-                nameViolation.stream() // convertir en stream
-                .map(ConstraintViolation::getMessage) // récupérer les messages
-                .reduce("", String::concat) // les concaténer
-            );
-        }
+        System.out.println(utilisateur);
         
         /* Initialisation du résultat global de la validation. */
         if (errors.isEmpty()) {
