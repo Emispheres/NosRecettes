@@ -50,12 +50,12 @@ public class NouvelleRecetteForm extends BaseForm {
         
         if(errors.isEmpty()) {
             Utilisateur tempUser = (Utilisateur) request.getSession().getAttribute("user");
-            recette.setAuteur(tempUser.getId());
+            recette.setId_utilisateur(tempUser.getId());
             recette.setDate(LocalDate.now());
             System.out.println(recette);
             DAOFactory.DAOA().save(recette);
             
-            result = "Nouvel recette créé";
+            result = "Nouvelle recette créé";
         }
         else {
             result = "Erreur lors de la création de la recette";
