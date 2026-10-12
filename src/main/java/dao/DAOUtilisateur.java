@@ -1,0 +1,88 @@
+package dao;
+
+import bdd.DBConnection;
+import bdd.DBConnectionException;
+import entites.Utilisateur;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+
+/**
+ *
+ * @author Guillaume Vergnaud
+ */
+public class DAOUtilisateur extends DAO<Utilisateur> {
+
+    public DAOUtilisateur() {
+        super("utilisateur","id");
+    }
+    
+    @Override
+    protected Utilisateur createEntity(ResultSet rs) {
+        Utilisateur utilisateur = new Utilisateur();
+        
+        try {
+            utilisateur.setId(rs.getInt(id_field));
+            utilisateur.setEmail(rs.getString("email"));
+            utilisateur.setPassword(rs.getString("motdepasse"));
+            utilisateur.setName(rs.getString("nom"));
+        } catch (SQLException ex) {
+            throw new DBConnectionException(ex);
+        }
+        return utilisateur;
+    }
+
+    @Override
+    protected PreparedStatement createInsertStatement(Utilisateur utilisateur) throws DBConnectionException {
+        String sql = "INSERT INTO " + table + " (email, motdepasse, nom) VALUES (?, ?, ?)";
+        try {
+            PreparedStatement stmt = DBConnection.getConnection().prepareStatement(sql, PreparedStatement.RETURN_GENERATED_KEYS);
+            stmt.setString(1, utilisateur.getEmail());
+            stmt.setString(2, utilisateur.getPassword());
+            stmt.setString(3, utilisateur.getName());
+            return stmt;
+        } catch (SQLException ex) {
+            throw new DBConnectionException(ex);
+        }
+    }
+
+    @Override
+    protected PreparedStatement createUpdateStatement(Utilisateur utilisateur) throws DBConnectionException {
+        String sql = "UPDATE " + table
+                + " SET email = ?, motdepasse = ?, nom = ?"
+                + " WHERE " + id_field + " = ?";
+        try {
+            PreparedStatement stmt = DBConnection.getConnection().prepareStatement(sql);
+            stmt.setString(1, utilisateur.getEmail());
+            stmt.setString(2, utilisateur.getPassword());
+            stmt.setString(3, utilisateur.getName());
+            stmt.setInt(4, utilisateur.getId());
+            return stmt;
+        } catch (SQLException ex) {
+            throw new DBConnectionException(ex);
+        }
+    }
+    
+    /**
+     * Retourne un bean User d'après un email fourni
+     * @param email l'email correspondant
+     * @return un objet de type User ou Null si introuvable
+     */
+    public Utilisateur readByEmail(String email) {
+        Utilisateur utilisateur = new Utilisateur();
+        // On ne prend que le premier vu que l'email doit être unique
+        String sql = "SELECT * FROM "+table+" WHERE email=? LIMIT 1";
+        try(PreparedStatement stmt = DBConnection.getConnection().prepareStatement(sql)) {
+            stmt.setString(1, email);
+            ResultSet rs = stmt.executeQuery();
+            if(rs.next()) {
+                utilisateur = createEntity(rs);
+            }
+            return utilisateur;
+        }
+        catch(SQLException ex) {
+            throw new DBConnectionException(ex);
+        }
+    }
+
+}
