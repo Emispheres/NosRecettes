@@ -28,7 +28,6 @@ public class NouvelleRecetteForm extends BaseForm {
         
         Recette recette = new Recette();
         recette.setTitre(titreArticle);
-        recette.setContenu(contenuArticle);
         
         var titreViolation = validator.validateProperty(recette, "titre");
         var contenuViolation = validator.validateProperty(recette, "contenu");
