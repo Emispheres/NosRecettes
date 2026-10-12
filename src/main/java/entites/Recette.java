@@ -23,8 +23,6 @@ public class Recette implements Identifiable {
     private String description;
     private String photo;
     private LocalDate date;
-    @NotBlank(message = "Ce champ est obligatoire")
-    private String contenu;
     
     public Recette() {
         // Date du jour par défaut à la création
@@ -37,7 +35,6 @@ public class Recette implements Identifiable {
         sb.append(titre);
         sb.append(", publié le ").append(date);
         sb.append("par auteur=").append(id_utilisateur);
-        sb.append(".\n").append(contenu);
         return sb.toString();
     }
     
@@ -99,6 +96,4 @@ public class Recette implements Identifiable {
     public void setPhoto(String photo) {this.photo = photo;}
     public LocalDate getDate() {return date;}
     public void setDate(LocalDate date) {this.date = date;}
-    public String getContenu() {return contenu;}
-    public void setContenu(String contenu) {this.contenu = contenu;}
 }
