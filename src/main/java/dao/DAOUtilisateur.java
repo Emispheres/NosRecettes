@@ -2,6 +2,7 @@ package dao;
 
 import bdd.DBConnection;
 import bdd.DBConnectionException;
+import entites.StatutUtilisateur;
 import entites.Utilisateur;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -25,6 +26,7 @@ public class DAOUtilisateur extends DAO<Utilisateur> {
             utilisateur.setId(rs.getInt(id_field));
             utilisateur.setEmail(rs.getString("email"));
             utilisateur.setPassword(rs.getString("motdepasse"));
+            utilisateur.setStatut(StatutUtilisateur.valueOf(rs.getString("statut")));
         } catch (SQLException ex) {
             throw new DBConnectionException(ex);
         }
@@ -33,11 +35,13 @@ public class DAOUtilisateur extends DAO<Utilisateur> {
 
     @Override
     protected PreparedStatement createInsertStatement(Utilisateur utilisateur) throws DBConnectionException {
-        String sql = "INSERT INTO " + table + " (email, motdepasse) VALUES (?, ?)";
+        String sql = "INSERT INTO " + table + " (email, motdepasse, statut) VALUES (?, ?, ?)";
         try {
             PreparedStatement stmt = DBConnection.getConnection().prepareStatement(sql, PreparedStatement.RETURN_GENERATED_KEYS);
             stmt.setString(1, utilisateur.getEmail());
             stmt.setString(2, utilisateur.getPassword());
+            stmt.setString(3, utilisateur.getStatut().name());
+            System.out.println(stmt.toString());
             return stmt;
         } catch (SQLException ex) {
             throw new DBConnectionException(ex);
@@ -47,12 +51,13 @@ public class DAOUtilisateur extends DAO<Utilisateur> {
     @Override
     protected PreparedStatement createUpdateStatement(Utilisateur utilisateur) throws DBConnectionException {
         String sql = "UPDATE " + table
-                + " SET email = ?, motdepasse = ?"
+                + " SET email = ?, motdepasse = ?, statut = ?"
                 + " WHERE " + id_field + " = ?";
         try {
             PreparedStatement stmt = DBConnection.getConnection().prepareStatement(sql);
             stmt.setString(1, utilisateur.getEmail());
             stmt.setString(2, utilisateur.getPassword());
+            stmt.setString(3, utilisateur.getStatut().name());
             stmt.setInt(4, utilisateur.getId());
             return stmt;
         } catch (SQLException ex) {

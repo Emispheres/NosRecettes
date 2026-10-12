@@ -22,8 +22,8 @@
                         class="mandatory">*</span></label>
                 <input type="email" id="email" name="email" value="<c:out value="${requestScope.user.email}"/>" size="20" maxlength="60" />
                 <span class="error">${requestScope.form.errors.email}</span>
-                <br /><label for="password">Mot de passe <span class="mandatory">*</span></label>
-                <input type="password" id="password" name="password" value="" size="20" maxlength="20" />
+                <br /><label for="mdp">Mot de passe <span class="mandatory">*</span></label>
+                <input type="password" id="mdp" name="mdp" value="" size="20" maxlength="20" />
                 <span class="error">${requestScope.form.errors.password}</span>
                 <br /><input type="submit" value="Connexion" class="noLabel" />
                 <p class="${empty requestScope.form.errors ? 'success' : 'error'}">${requestScope.form.result}</p>
