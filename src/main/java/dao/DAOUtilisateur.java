@@ -25,7 +25,6 @@ public class DAOUtilisateur extends DAO<Utilisateur> {
             utilisateur.setId(rs.getInt(id_field));
             utilisateur.setEmail(rs.getString("email"));
             utilisateur.setPassword(rs.getString("motdepasse"));
-            utilisateur.setName(rs.getString("nom"));
         } catch (SQLException ex) {
             throw new DBConnectionException(ex);
         }
@@ -34,12 +33,11 @@ public class DAOUtilisateur extends DAO<Utilisateur> {
 
     @Override
     protected PreparedStatement createInsertStatement(Utilisateur utilisateur) throws DBConnectionException {
-        String sql = "INSERT INTO " + table + " (email, motdepasse, nom) VALUES (?, ?, ?)";
+        String sql = "INSERT INTO " + table + " (email, motdepasse) VALUES (?, ?)";
         try {
             PreparedStatement stmt = DBConnection.getConnection().prepareStatement(sql, PreparedStatement.RETURN_GENERATED_KEYS);
             stmt.setString(1, utilisateur.getEmail());
             stmt.setString(2, utilisateur.getPassword());
-            stmt.setString(3, utilisateur.getName());
             return stmt;
         } catch (SQLException ex) {
             throw new DBConnectionException(ex);
@@ -49,13 +47,12 @@ public class DAOUtilisateur extends DAO<Utilisateur> {
     @Override
     protected PreparedStatement createUpdateStatement(Utilisateur utilisateur) throws DBConnectionException {
         String sql = "UPDATE " + table
-                + " SET email = ?, motdepasse = ?, nom = ?"
+                + " SET email = ?, motdepasse = ?"
                 + " WHERE " + id_field + " = ?";
         try {
             PreparedStatement stmt = DBConnection.getConnection().prepareStatement(sql);
             stmt.setString(1, utilisateur.getEmail());
             stmt.setString(2, utilisateur.getPassword());
-            stmt.setString(3, utilisateur.getName());
             stmt.setInt(4, utilisateur.getId());
             return stmt;
         } catch (SQLException ex) {
