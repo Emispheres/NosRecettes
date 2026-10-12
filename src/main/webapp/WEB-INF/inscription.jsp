@@ -22,12 +22,12 @@
                 <input type="email" id="email" name="email" value="<c:out value="${requestScope.user.email}"/>" size="20" maxlength="60" />
                 <span class="error">${requestScope.form.errors.email}</span>
                 <br />
-                <label for="password">Mot de passe <span class="mandatory">*</span></label>
-                <input type="password" id="password" name="password" value="" size="20" maxlength="20" />
+                <label for="mdp">Mot de passe <span class="mandatory">*</span></label>
+                <input type="password" id="mdp" name="mdp" value="" size="20" maxlength="20" />
                 <span class="error">${requestScope.form.errors.password}</span>
                 <br />
-                <label for="confirm">Confirmation <span class="mandatory">*</span></label>
-                <input type="password" id="confirm" name="confirm" value="" size="20" maxlength="20" />
+                <label for="confirmer">Confirmation <span class="mandatory">*</span></label>
+                <input type="password" id="confirmer" name="confirmer" value="" size="20" maxlength="20" />
                 <br />
                 <label for="username">Nom d'utilisateur</label>
                 <input type="text" id="username" name="username" value="<c:out value="${requestScope.user.name}"/>" size="20" maxlength="20" />

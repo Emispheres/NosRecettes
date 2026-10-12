@@ -56,9 +56,9 @@ public class Connexion extends HttpServlet {
         /**
         * Si aucune erreur de validation n'a eu lieu, alors ajout du bean
         * Utilisateur à la session, sinon suppression du bean de la session.
-        */
+        */        
         if (form.getErrors().isEmpty()) {
-        session.setAttribute("utilisateur", utilisateur);
+            session.setAttribute("utilisateur", utilisateur);
         } 
         else {
             session.setAttribute("utilisateur", null);
