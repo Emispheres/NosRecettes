@@ -9,6 +9,7 @@ import java.time.LocalDate;
  * @author Guillaume Vergnaud
  */
 public class Recette implements Identifiable {
+    
     private Integer id;
     @NotBlank(message = "Ce champ est obligatoire")
     private String titre;
