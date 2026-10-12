@@ -1,0 +1,47 @@
+Projet : 
+
+- Inscription
+- Connexion/ Déconnexion
+
+- USER :
+	- poster une recette (titre, ingrédient..)
+	- voter une fois pour une recette
+	- commenter autant qu'il veut
+	- désactiver son compte (ne peut pas se connecter mais commentaires restent visibles)
+	- signaler des commentaires
+	- modifier le mdp
+
+- ADMIN :
+	- Supprimer les recettes
+	- Valider(ne peut plus être report) ou supprimer un commentaire
+	- Supprimer/Désactiver/Réactiver un compte
+	- ne peut pas voter
+	
+- RECETTE :
+	- Voter (+1 ou -1)dessus pendant 30j
+	- Commenter sans limite de temps
+	- Difficulté de 1 à 5
+	
+UI :
+	Accueil :
+		- Top 3 des 30 derniers jours
+		- les 10 plus récentes
+
+	Page de Recette :
+		- Détails
+		- Voter 
+		- Commenter
+
+	Formulaire de création de recette :
+		- même infos
+
+	Admin :
+		- Liste des recettes
+		- Liste des commentaires signalés
+		- Liste des inscrits
+	
+	Profil User :
+		- Liste des recettes avec leurs scores
+		- Formulaire changer mdp
+		- Lien de suppression du compte
+		- Lien de création recette.
