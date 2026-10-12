@@ -20,30 +20,36 @@ public class DAORecette extends DAO<Recette> {
 
     @Override
     protected Recette createEntity(ResultSet rs) {
-        Recette article = new Recette();
+        Recette recette = new Recette();
         
         try {
-            article.setId(rs.getInt(id_field));
-            article.setTitre(rs.getString("titre"));
-            article.setDate(rs.getDate("dateCreation").toLocalDate());
-            article.setAuteur(rs.getInt("auteur"));
-            article.setContenu(rs.getString("contenu"));
+            recette.setId(rs.getInt(id_field));
+            recette.setId_utilisateur(rs.getInt("id_utilisateur"));
+            recette.setTitre(rs.getString("titre"));
+            recette.setIngredients(rs.getString("ingredients"));
+            recette.setDifficulte(rs.getInt("difficulte"));
+            recette.setIngredients(rs.getString("description"));
+            recette.setIngredients(rs.getString("photo"));
+            recette.setDate(rs.getDate("date_creation").toLocalDate());
         } catch (SQLException ex) {
             throw new DBConnectionException(ex);
         }
-        return article;
+        return recette;
     }
 
     @Override
-    protected PreparedStatement createInsertStatement(Recette article) throws DBConnectionException {
-        String sql = "INSERT INTO " + table + " (titre, dateCreation, auteur, contenu) VALUES (?, ?, ?, ?)";
+    protected PreparedStatement createInsertStatement(Recette recette) throws DBConnectionException {
+        String sql = "INSERT INTO " + table + " (id_utilisateur, titre, ingredients, difficulte, description, photo, date_creation) "
+                + "VALUES (?, ?, ?, ?, ?, ?, ?)";
         try {
             PreparedStatement stmt = DBConnection.getConnection().prepareStatement(sql, PreparedStatement.RETURN_GENERATED_KEYS);
-            stmt.setString(1, article.getTitre());
-            stmt.setDate(2, Date.valueOf(article.getDate()));
-            stmt.setInt(3, article.getAuteur());
-            stmt.setString(4, article.getContenu());
-            
+            stmt.setInt(1, recette.getId_utilisateur());
+            stmt.setString(2, recette.getTitre());
+            stmt.setString(3, recette.getIngredients());
+            stmt.setInt(4, recette.getDifficulte());
+            stmt.setString(5, recette.getDescription());
+            stmt.setString(6, recette.getPhoto());
+            stmt.setDate(7, Date.valueOf(recette.getDate()));
             return stmt;
         } catch (SQLException ex) {
             throw new DBConnectionException(ex);
@@ -51,17 +57,20 @@ public class DAORecette extends DAO<Recette> {
     }
 
     @Override
-    protected PreparedStatement createUpdateStatement(Recette article) throws DBConnectionException {
+    protected PreparedStatement createUpdateStatement(Recette recette) throws DBConnectionException {
         String sql = "UPDATE " + table
-                + " SET titre = ?, dateCreation = ?, auteur = ?, contenu = ?"
+                + " SET id_utilisateur = ?, titre = ?, ingredients = ?, difficulte = ?, description = ?, photo = ?, date_creation = ?"
                 + " WHERE " + id_field + " = ?";
         try {
             PreparedStatement stmt = DBConnection.getConnection().prepareStatement(sql);
-            stmt.setString(1, article.getTitre());
-            stmt.setDate(2, Date.valueOf(article.getDate()));
-            stmt.setInt(3, article.getAuteur());
-            stmt.setString(4, article.getContenu());
-            stmt.setInt(5, article.getId());
+            stmt.setInt(1, recette.getId_utilisateur());
+            stmt.setString(2, recette.getTitre());
+            stmt.setString(3, recette.getIngredients());
+            stmt.setInt(4, recette.getDifficulte());
+            stmt.setString(5, recette.getDescription());
+            stmt.setString(6, recette.getPhoto());
+            stmt.setDate(7, Date.valueOf(recette.getDate()));
+            stmt.setInt(8, recette.getId());
             return stmt;
         } catch (SQLException ex) {
             throw new DBConnectionException(ex);
