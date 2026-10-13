@@ -26,20 +26,22 @@
 
         <h2>Ingrédients</h2>
         <p><c:out value="${recette.ingredients}"/></p>
-
         <h2>Préparation</h2>
         <p><c:out value="${recette.description}"/></p>
 
-        <button class="btn-contact" > Jaime </button>
-        <button class="btn-contact"> Jaime po </button>
-
+        <form method="post" action="Recette">
+            <button type="submit" name="votePositif" value="Recette" class="btn-contact">Jaime</button>
+            <button type="submit" name="voteNegatif" value="Recette" class="btn-contact">Jaime po</button>
+        </form>
         <br>
 
         <h2>Commentaires</h2>
         <form method="post" action="inscription">
             <fieldset>
                 <legend>Ecrire un commentaire </legend>
-                <input type="text" id="email" name="email" value="<c:out value="${requestScope.commentaire}"/>" size="20" maxlength="60"/>
+                <input type="text" id="commentaire" name="commentaire" 
+                       value="<c:out value="${requestScope.commentaire}"/>" 
+                       size="20" maxlength="60"/>
                 <br />
             </fieldset>
         </form>
@@ -47,11 +49,9 @@
         <c:forEach var="commentaire" items="${commentaires}">
 
             <p>
-
                 <strong>Utilisateur n°<c:out value="${commentaire.idAuteur}"/></strong> :
                 <c:out value="${commentaire.contenuAffiche}"/>
                 <c:out value="${commentaire.getDateCreation()}"/>
-
             </p>
 
         </c:forEach>

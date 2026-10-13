@@ -8,6 +8,8 @@ import dao.DAOCommentaire;
 import dao.DAOFactory;
 import dao.DAORecette;
 import dao.DAOVote;
+import entites.Utilisateur;
+import entites.Vote;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -54,7 +56,36 @@ public class Recette extends HttpServlet {
         request.getRequestDispatcher("/WEB-INF/recette.jsp").forward(request, response);
 
     }
-    
-    
+
+    /* Soumission du formulaire => réception et contrôle des données */
+    public void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        
+        /* Récupération de la session depuis la requête */
+        HttpSession session = request.getSession();
+        Vote vote = new Vote();
+        
+        int id;
+        
+        try {
+            id = Integer.parseInt(request.getParameter("id"));
+        } catch (NumberFormatException ex) {
+            response.sendError(HttpServletResponse.SC_BAD_REQUEST);
+            return;
+        }
+        
+        Utilisateur tempUser = (Utilisateur) request.getSession().getAttribute("utilisateur");
+        vote.setId_utilisateur(tempUser.getId());
+        vote.setId_recette(id);
+        
+        /*
+            Get value vote avec le bouton
+            Appeler la dao pour lui passer l'objet et enregistrer
+        
+         */
+        this.getServletContext().getRequestDispatcher(VUE).forward(request,
+                response);
+
+    }
 
 }

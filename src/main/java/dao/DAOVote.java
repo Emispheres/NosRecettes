@@ -21,77 +21,6 @@ public class DAOVote extends DAO<Vote> {
         super("vote", "id");
     }
 
-    public boolean existe(int id_utilisateur, int id_recette) {
-        String sql = "SELECT * FROM vote WHERE id_auteur = ? AND id_recette = ? LIMIT 1 ";
-        try (PreparedStatement stmt = DBConnection.getConnection().prepareStatement(sql, PreparedStatement.RETURN_GENERATED_KEYS);) {
-            stmt.setInt(1, id_utilisateur);
-            stmt.setInt(2, id_recette);
-
-            ResultSet rs = stmt.executeQuery();
-
-            if (rs.next()) {
-                return true;
-            } else {
-                return false;
-            }
-
-        } catch (SQLException ex) {
-            throw new DBConnectionException(ex);
-        }
-
-    }
-
-    /*public int countVote() {
-        String sql = "SELECT COUNT (*) FROM vote WHERE(id_utilisateur, id_recette) VALUES (?, ?)";
-        int count = 0;
-        try (PreparedStatement stmt = DBConnection.getConnection().prepareStatement(sql)) {
-            ResultSet rs = stmt.executeQuery();
-            if (rs.next()) {
-                count = rs.getInt(1);
-            }
-            return count;
-        } catch (SQLException ex) {
-            throw new DBConnectionException(ex);
-        }
-    }*/
-    
-    // Nombre de votes (POSITIF ET NEGATIF) d'une recette
-    public int compterVotes(int idRecette) {
-        String sql = "SELECT COUNT(*) FROM vote WHERE id_recette = ?";
-        return compter(sql, idRecette);
-    }
-
-    // Nombre de votes POSITIF
-    public int compterVotesPositifs(int idRecette) {
-        String sql = "SELECT COUNT(*) FROM vote WHERE id_recette = ? AND vote_positif = TRUE";
-        return compter(sql, idRecette);
-    }
-
-    // compter nombre de vote
-    public int compter(String sql, int idRecette) {
-        
-        try (PreparedStatement stmt = DBConnection.getConnection().prepareStatement(sql)) {
-            stmt.setInt(1, idRecette);
-            try (ResultSet rs = stmt.executeQuery()) {
-                rs.next();
-                return rs.getInt(1);
-            }
-            
-        } catch (SQLException ex) {
-            throw new DBConnectionException(ex);
-        }
-    }
-
-    //calcul le score
-    public int calculerScore(int idRecette) {
-        int total = compterVotes(idRecette); // Vote TOTAL
-        int positifs = compterVotesPositifs(idRecette); // vote POSITIF
-
-        if (total == 0) {
-            return 0;
-        }
-        return positifs * 100 / total; // SCORE FINAL
-    }
     
 /*************************************************
  * Fonctions de base
@@ -141,4 +70,62 @@ public class DAOVote extends DAO<Vote> {
             throw new DBConnectionException(ex);
         }
     }
+    
+    
+    public boolean existe(int id_utilisateur, int id_recette) {
+        String sql = "SELECT * FROM vote WHERE id_auteur = ? AND id_recette = ? LIMIT 1 ";
+        try (PreparedStatement stmt = DBConnection.getConnection().prepareStatement(sql, PreparedStatement.RETURN_GENERATED_KEYS);) {
+            stmt.setInt(1, id_utilisateur);
+            stmt.setInt(2, id_recette);
+
+            ResultSet rs = stmt.executeQuery();
+
+            if (rs.next()) {
+                return true;
+            } else {
+                return false;
+            }
+
+        } catch (SQLException ex) {
+            throw new DBConnectionException(ex);
+        }
+    }
+    
+    // Emile
+    public int compterVotes(int idRecette) {
+        String sql = "SELECT COUNT(*) FROM vote WHERE id_recette = ?";
+        return compter(sql, idRecette);
+    }
+
+    public int compterVotesPositifs(int idRecette) {
+        String sql = "SELECT COUNT(*) FROM vote WHERE id_recette = ? AND vote_positif = TRUE";
+        return compter(sql, idRecette);
+    }
+
+    // compter nombre de vote
+    public int compter(String sql, int idRecette) {
+        
+        try (PreparedStatement stmt = DBConnection.getConnection().prepareStatement(sql)) {
+            stmt.setInt(1, idRecette);
+            try (ResultSet rs = stmt.executeQuery()) {
+                rs.next();
+                return rs.getInt(1);
+            }
+            
+        } catch (SQLException ex) {
+            throw new DBConnectionException(ex);
+        }
+    }
+
+    //calcul score
+    public int calculerScore(int idRecette) {
+        int total = compterVotes(idRecette); // Vote TOTAL
+        int positifs = compterVotesPositifs(idRecette); // vote POSITIF
+
+        if (total == 0) {
+            return 0;
+        }
+        return positifs * 100 / total; // SCORE FINAL
+    }
+    
 }
