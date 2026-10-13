@@ -9,6 +9,7 @@
     <%-- On affiche le profil et la déconnexion que si on est connecté --%>
     <c:if test="${!empty sessionScope.utilisateur}">
         <a href="<c:url value="/profil"/>">Profil</a>
+        <a href="/publier">Publier une recette</a>
         <a href="<c:url value="/nouveau"/>">Créer une recette</a>
         <a href="<c:url value="/deconnexion"/>">Deconnexion</a>
     </c:if>

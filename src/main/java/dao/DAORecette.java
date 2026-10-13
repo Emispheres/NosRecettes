@@ -14,6 +14,7 @@ import java.util.List;
  *
  * @author Guillaume Vergnaud
  */
+
 public class DAORecette extends DAO<Recette> {
 
     public DAORecette() {

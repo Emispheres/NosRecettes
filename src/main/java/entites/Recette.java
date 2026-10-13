@@ -10,7 +10,7 @@ import java.time.LocalDate;
  * @author Guillaume Vergnaud
  */
 public class Recette implements Identifiable {
-    
+
     private Integer id;
     private int id_utilisateur;
     @NotBlank(message = "Ce champ est obligatoire")
@@ -23,8 +23,6 @@ public class Recette implements Identifiable {
     private String description;
     private String photo;
     private LocalDate date;
-    @NotBlank(message = "Ce champ est obligatoire")
-    private String contenu;
     
     public Recette() {
         // Date du jour par défaut à la création
@@ -37,18 +35,20 @@ public class Recette implements Identifiable {
         sb.append(titre);
         sb.append(", publié le ").append(date);
         sb.append("par auteur=").append(id_utilisateur);
-        sb.append(".\n").append(contenu);
         return sb.toString();
     }
-    
+
     // Fait appel à la DAO pour retourner l'objet User complet qui est associé à l'ID stockée.
     public Utilisateur getAuthorBean() {
         return DAOFactory.DAOU().read(id_utilisateur);
     }
-    
+
     // Getters et setters
     @Override
-    public Integer getId() {return id;}
+    public Integer getId() {
+        return id;
+    }
+
     @Override
     public void setId(Integer id) {this.id = id;}
 
@@ -99,6 +99,4 @@ public class Recette implements Identifiable {
     public void setPhoto(String photo) {this.photo = photo;}
     public LocalDate getDate() {return date;}
     public void setDate(LocalDate date) {this.date = date;}
-    public String getContenu() {return contenu;}
-    public void setContenu(String contenu) {this.contenu = contenu;}
 }
