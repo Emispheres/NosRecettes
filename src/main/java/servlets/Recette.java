@@ -46,8 +46,8 @@ public class Recette extends HttpServlet {
         // Transmettre les données à la JSP
         request.setAttribute("recette", recette);
         request.setAttribute("commentaires", daoCommentaire.listerParRecette(id));
-
         request.getRequestDispatcher("/WEB-INF/recette.jsp").forward(request, response);
+        
     }
 
 }

@@ -120,21 +120,4 @@ public class DAOCommentaire extends DAO<Commentaire> {
         return liste;
     }
     
-    // Liste les commentaires d'une recette, du plus ancien au plus récent
-    public List<Commentaire> listerSignales(int idRecette) {
-        String sql = "SELECT * FROM commentaire WHERE id_recette = ? ORDER BY date_creation ASC";
-
-        List<Commentaire> liste = new ArrayList<>();
-        try (PreparedStatement stmt = DBConnection.getConnection().prepareStatement(sql)) {
-            stmt.setInt(1, idRecette);                  // remplace le "?" par l'id de la recette
-            try (ResultSet rs = stmt.executeQuery()) {
-                while (rs.next()) {                     // pour chaque ligne trouvée
-                    liste.add(createEntity(rs));        // on crée un commentaire et on l'ajoute
-                }
-            }
-        } catch (SQLException ex) {
-            throw new DBConnectionException(ex);
-        }
-        return liste;
-    }
 }
