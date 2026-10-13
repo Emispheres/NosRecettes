@@ -6,6 +6,7 @@ import entites.Utilisateur;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.ConstraintViolation;
 import jakarta.validation.Validation;
+import static java.lang.Integer.parseInt;
 import java.time.LocalDate;
 
 /**
@@ -14,47 +15,79 @@ import java.time.LocalDate;
  */
 public class NouvelleRecetteForm extends BaseForm {
     private final String TITRE = "titre";
-    private final String CONTENU = "contenu";
+    private final String INGREDIENTS = "ingredients";
+    private final String DIFFICULTE = "difficulte";
+    private final String DESCRIPTION = "description";
+    private final String PHOTO = "photo";
+    
     
     // Méthode principale
-    public Recette creerArticle(HttpServletRequest request) {
+    public Recette creerRecette(HttpServletRequest request) {
         // Création du validateur
         var factory = Validation.buildDefaultValidatorFactory();
         var validator = factory.getValidator();   
         
         // Récupération du contenu du formulaire
-        String titreArticle = getParamValue(request, TITRE);
-        String contenuArticle = getParamValue(request, CONTENU);
+        String titreRecette = getParamValue(request, TITRE);
+        String ingredientsRecette = getParamValue(request, INGREDIENTS);
+        int difficulteRecette = parseInt(getParamValue(request, DIFFICULTE));
+        String descriptionRecette = getParamValue(request, DESCRIPTION);
+        String photoRecette = getParamValue(request, PHOTO);
+        
         
         Recette recette = new Recette();
-        recette.setTitre(titreArticle);
+        recette.setTitre(titreRecette);
+        recette.setIngredients(ingredientsRecette);
+        recette.setDifficulte(difficulteRecette);
+        recette.setDescription(descriptionRecette);
+        recette.setPhoto(PHOTO);
         
         var titreViolation = validator.validateProperty(recette, "titre");
-        var contenuViolation = validator.validateProperty(recette, "contenu");
+        var ingredientsViolation = validator.validateProperty(recette, "ingredients");
+        var difficulteViolation = validator.validateProperty(recette, "difficulte");
+        var descriptionViolation = validator.validateProperty(recette, "description");
+        
         
         if(!titreViolation.isEmpty()) {
             errors.put("titre",
                     titreViolation.stream() // convertir en stream
                     .map(ConstraintViolation::getMessage) // récupérer les messages
                     .reduce("", String::concat) // les concaténer
-                );
+            );
         }
-        if(!contenuViolation.isEmpty()) {
-            errors.put("contenu",
-                    contenuViolation.stream() // convertir en stream
+        
+        if(!ingredientsViolation.isEmpty()) {
+            errors.put("ingredients",
+                    titreViolation.stream() // convertir en stream
                     .map(ConstraintViolation::getMessage) // récupérer les messages
                     .reduce("", String::concat) // les concaténer
-                );
+            );
+        }
+        
+        if(!difficulteViolation.isEmpty()) {
+            errors.put("difficulte",
+                    titreViolation.stream() // convertir en stream
+                    .map(ConstraintViolation::getMessage) // récupérer les messages
+                    .reduce("", String::concat) // les concaténer
+            );
+        }
+        
+        if(!descriptionViolation.isEmpty()) {
+            errors.put("description",
+                    titreViolation.stream() // convertir en stream
+                    .map(ConstraintViolation::getMessage) // récupérer les messages
+                    .reduce("", String::concat) // les concaténer
+            );
         }
         
         if(errors.isEmpty()) {
-            Utilisateur tempUser = (Utilisateur) request.getSession().getAttribute("user");
+            Utilisateur tempUser = (Utilisateur) request.getSession().getAttribute("utilisateur");
             recette.setId_utilisateur(tempUser.getId());
             recette.setDate(LocalDate.now());
             System.out.println(recette);
-            DAOFactory.DAOA().save(recette);
+            DAOFactory.DAOR().save(recette);
             
-            result = "Nouvelle recette créé";
+            result = "Nouvelle recette créée";
         }
         else {
             result = "Erreur lors de la création de la recette";
