@@ -1,15 +1,11 @@
 package servlets;
 
 import dao.DAOFactory;
-import entites.Recette;
-import entites.Utilisateur;
 import java.io.IOException;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import java.util.ArrayList;
-import java.util.Set;
 
 /**
  *
@@ -31,7 +27,7 @@ public class Home extends HttpServlet {
             throws ServletException, IOException {
         
         // Chargement des articles à afficher.
-        var listeRecettes = DAOFactory.DAOA().list();        
+        var listeRecettes = DAOFactory.DAOR().list();        
         request.setAttribute("recettes", listeRecettes);
         this.getServletContext().getRequestDispatcher(VUE).forward(request, response);
     }

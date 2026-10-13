@@ -13,7 +13,7 @@ public final class DAOFactory {
     
     private DAOFactory() {}
     
-    public static DAORecette DAOA() {
+    public static DAORecette DAOR() {
         if(daoa == null) {
             daoa = new DAORecette();
         }

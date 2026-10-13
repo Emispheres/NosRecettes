@@ -13,7 +13,7 @@ import jakarta.servlet.http.HttpServletResponse;
  * @author Guillaume Vergnaud
  */
 public class NouvelleRecette extends HttpServlet {
-    private static final String VUE = "/WEB-INF/nouveau.jsp";
+    private static final String VUE = "/WEB-INF/nouvelleRecette.jsp";
     private static final String VUE_ACCUEIL = "/";
     
     /**
@@ -43,7 +43,7 @@ public class NouvelleRecette extends HttpServlet {
             throws ServletException, IOException {
         NouvelleRecetteForm form = new NouvelleRecetteForm();
         
-        Recette recette = form.creerArticle(request);
+        Recette recette = form.creerRecette(request);
         request.setAttribute("form", form);
         request.setAttribute("recette", recette);
         

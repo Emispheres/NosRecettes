@@ -1,6 +1,8 @@
 package entites;
 
 import dao.DAOFactory;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import java.time.LocalDate;
@@ -10,6 +12,8 @@ import java.time.LocalDate;
  * @author Guillaume Vergnaud
  */
 public class Recette implements Identifiable {
+    private static final int MIN_DIFFICULTE = 1;
+    private static final int MAX_DIFFICULTE = 5;
 
     private Integer id;
     private int id_utilisateur;
@@ -18,6 +22,8 @@ public class Recette implements Identifiable {
     @NotBlank(message = "Ce champ est obligatoire")
     private String ingredients;
     @NotNull(message = "Ce champ est obligatoire")
+    @Min(value=MIN_DIFFICULTE, message="Difficulté trop basse")
+    @Max(value=MAX_DIFFICULTE, message="Difficulté trop haute")
     private int difficulte;
     @NotBlank(message = "Ce champ est obligatoire")
     private String description;

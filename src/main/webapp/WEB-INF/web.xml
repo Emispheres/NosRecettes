@@ -75,7 +75,7 @@
     </servlet>
     <servlet-mapping>
         <servlet-name>NouvelleRecette</servlet-name>
-        <url-pattern>/nouveau</url-pattern>
+        <url-pattern>/nouvelleRecette</url-pattern>
     </servlet-mapping>
     <jsp-config>
         <jsp-property-group>
