@@ -30,7 +30,11 @@ public class NouvelleRecetteForm extends BaseForm {
         // Récupération du contenu du formulaire
         String titreRecette = getParamValue(request, TITRE);
         String ingredientsRecette = getParamValue(request, INGREDIENTS);
-        int difficulteRecette = parseInt(getParamValue(request, DIFFICULTE));
+        int difficulteRecette = 0;
+        try {
+            difficulteRecette = parseInt(getParamValue(request, DIFFICULTE));
+        }
+        catch (NumberFormatException ex) {}
         String descriptionRecette = getParamValue(request, DESCRIPTION);
         String photoRecette = getParamValue(request, PHOTO);
         
@@ -58,7 +62,7 @@ public class NouvelleRecetteForm extends BaseForm {
         
         if(!ingredientsViolation.isEmpty()) {
             errors.put("ingredients",
-                    titreViolation.stream() // convertir en stream
+                    ingredientsViolation.stream() // convertir en stream
                     .map(ConstraintViolation::getMessage) // récupérer les messages
                     .reduce("", String::concat) // les concaténer
             );
@@ -66,7 +70,7 @@ public class NouvelleRecetteForm extends BaseForm {
         
         if(!difficulteViolation.isEmpty()) {
             errors.put("difficulte",
-                    titreViolation.stream() // convertir en stream
+                    difficulteViolation.stream() // convertir en stream
                     .map(ConstraintViolation::getMessage) // récupérer les messages
                     .reduce("", String::concat) // les concaténer
             );
@@ -74,7 +78,7 @@ public class NouvelleRecetteForm extends BaseForm {
         
         if(!descriptionViolation.isEmpty()) {
             errors.put("description",
-                    titreViolation.stream() // convertir en stream
+                    descriptionViolation.stream() // convertir en stream
                     .map(ConstraintViolation::getMessage) // récupérer les messages
                     .reduce("", String::concat) // les concaténer
             );

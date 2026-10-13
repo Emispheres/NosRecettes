@@ -22,8 +22,8 @@ public class Recette implements Identifiable {
     @NotBlank(message = "Ce champ est obligatoire")
     private String ingredients;
     @NotNull(message = "Ce champ est obligatoire")
-    @Min(MIN_DIFFICULTE)
-    @Max(MAX_DIFFICULTE)
+    @Min(value=MIN_DIFFICULTE, message="Difficulté trop basse")
+    @Max(value=MAX_DIFFICULTE, message="Difficulté trop haute")
     private int difficulte;
     @NotBlank(message = "Ce champ est obligatoire")
     private String description;
