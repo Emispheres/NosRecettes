@@ -22,7 +22,7 @@ public class DAOVote extends DAO<Vote> {
     }
 
     public boolean existe(int id_utilisateur, int id_recette) {
-        String sql = "SELECT * FROM vote WHERE id_utilisateur = ? AND id_recette = ? LIMIT 1 ";
+        String sql = "SELECT * FROM vote WHERE id_auteur = ? AND id_recette = ? LIMIT 1 ";
         try (PreparedStatement stmt = DBConnection.getConnection().prepareStatement(sql, PreparedStatement.RETURN_GENERATED_KEYS);) {
             stmt.setInt(1, id_utilisateur);
             stmt.setInt(2, id_recette);
@@ -54,6 +54,7 @@ public class DAOVote extends DAO<Vote> {
             throw new DBConnectionException(ex);
         }
     }*/
+    
     // Nombre de votes (POSITIF ET NEGATIF) d'une recette
     public int compterVotes(int idRecette) {
         String sql = "SELECT COUNT(*) FROM vote WHERE id_recette = ?";
@@ -62,7 +63,7 @@ public class DAOVote extends DAO<Vote> {
 
     // Nombre de votes POSITIF
     public int compterVotesPositifs(int idRecette) {
-        String sql = "SELECT COUNT(*) FROM vote WHERE id_recette = ? AND vote = TRUE";
+        String sql = "SELECT COUNT(*) FROM vote WHERE id_recette = ? AND vote_positif = TRUE";
         return compter(sql, idRecette);
     }
 
@@ -91,14 +92,18 @@ public class DAOVote extends DAO<Vote> {
         }
         return positifs * 100 / total; // SCORE FINAL
     }
-
+    
+/*************************************************
+ * Fonctions de base
+ *************************************************
+ */
     @Override
     protected Vote createEntity(ResultSet rs) {
         Vote vote = new Vote();
 
         try {
             vote.setId(rs.getInt(id_field));
-            vote.setId_utilisateur(rs.getInt("id_utilisateur"));
+            vote.setId_utilisateur(rs.getInt("id_auteur"));
             vote.setId_recette(rs.getInt("id_recette"));
             vote.setVote(rs.getBoolean("vote_positif"));
         } catch (SQLException ex) {
@@ -109,7 +114,7 @@ public class DAOVote extends DAO<Vote> {
 
     @Override
     protected PreparedStatement createInsertStatement(Vote entity) throws DBConnectionException {
-        String sql = "INSERT INTO vote (id_utilisateur, id_recette, vote_positif) VALUES (?, ?, ?)";
+        String sql = "INSERT INTO vote (id_auteur, id_recette, vote_positif) VALUES (?, ?, ?)";
         try {
             PreparedStatement stmt = DBConnection.getConnection().prepareStatement(sql, PreparedStatement.RETURN_GENERATED_KEYS);
             stmt.setInt(1, entity.getId_utilisateur());
@@ -124,7 +129,7 @@ public class DAOVote extends DAO<Vote> {
 
     @Override
     protected PreparedStatement createUpdateStatement(Vote entity) throws DBConnectionException {
-        String sql = "UPDATE vote SET id_utilisateur = ?, id_recette = ?"
+        String sql = "UPDATE vote SET id_auteur = ?, id_recette = ?"
                 + " WHERE " + id_field + " = ?";
         try {
             PreparedStatement stmt = DBConnection.getConnection().prepareStatement(sql);

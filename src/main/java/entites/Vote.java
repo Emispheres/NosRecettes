@@ -60,7 +60,6 @@ public class Vote implements Identifiable{
         this.vote = vote;
     }
     
-    
 
     
 }

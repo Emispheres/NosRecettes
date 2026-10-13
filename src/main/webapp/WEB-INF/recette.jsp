@@ -7,15 +7,23 @@
         <link type="text/css" rel="stylesheet" href="<c:url value="./assets/style/style.css"/>"/>
     </head>
     <body>
+        
         <h1><c:out value="${recette.titre}"/></h1>
-
         <c:if test="${not empty recette.photo}">
             <img src="${pageContext.request.contextPath}/${recette.photo}"
                  alt="<c:out value='${recette.titre}'/>" width="300">
         </c:if>
 
         <p>Difficulté : <c:out value="${recette.difficulte}"/>/5</p>
-        <p>Vote : </p>
+
+        <c:if test="${empty nombreVotes}">
+            <p>Aucun vote pour le moment.</p>
+        </c:if>
+        <c:if test="${not empty nombreVotes}">
+            <p>Score : <c:out value="${score}"/> % (<c:out value="${nombreVotes}"/> votes)</p>
+        </c:if>
+
+
         <h2>Ingrédients</h2>
         <p><c:out value="${recette.ingredients}"/></p>
 
@@ -39,11 +47,11 @@
         <c:forEach var="commentaire" items="${commentaires}">
 
             <p>
-                
+
                 <strong>Utilisateur n°<c:out value="${commentaire.idAuteur}"/></strong> :
                 <c:out value="${commentaire.contenuAffiche}"/>
                 <c:out value="${commentaire.getDateCreation()}"/>
-                
+
             </p>
 
         </c:forEach>
