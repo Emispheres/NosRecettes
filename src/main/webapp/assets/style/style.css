@@ -28,11 +28,11 @@ articles {
 
 .top {
     display: flex;
-
+    flex-direction: row;
 }
 
 .top1{
-    justify-content: center;
+    justify-content: left;
     align-content: space-evenly
 }
 

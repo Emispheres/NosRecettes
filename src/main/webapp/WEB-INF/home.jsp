@@ -20,9 +20,13 @@
 
         <div class="top">
             <div class="top1">
-                <h3>Pâtes bolo</h3> 
-                <p>Votes</p>
-                <a href=""/>
+            <c:forEach items="${requestScope.top3}" var="recette">
+                <div class="article">
+                    <h3><c:out value="${top3.titre}"/></h3>
+                    <p class="contenu"><c:out value="${top3.description}"/></p>
+                    <p class="signature"><c:out value="${top3.date}"/> <c:out value="${top3.id_utilisateur}"/></p>
+                </div>
+            </c:forEach>
             </div>
             <div class="top2">
                 <p>TOP2</p>
@@ -31,18 +35,26 @@
                 <p>TOP3</p>
             </div>
         </div>
+    </div>
 
 
 
-        <div class="recettes_liste">
-            <div class="gauche">
-
-            </div>
-
-            <div class="droite">
-                DROITE
-            </div>
-
+    <div class="recettes_liste">
+        <div class="gauche">
+            TEST
+            <c:forEach items="${requestScope.recettes}" var="recette">
+                <div class="article">
+                    <h3><c:out value="${recette.titre}"/></h3>
+                    <p class="contenu"><c:out value="${recette.description}"/></p>
+                    <p class="signature"><c:out value="${recette.date}"/> <c:out value="${recette.id_utilisateur}"/></p>
+                </div>
+            </c:forEach>
         </div>
-    </body>
+
+        <div class="droite">
+            DROITE
+        </div>
+
+    </div>
+</body>
 </html>
