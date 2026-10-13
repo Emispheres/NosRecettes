@@ -4,7 +4,7 @@
     <head>
         <meta charset="UTF-8">
         <title><c:out value="${recette.titre}"/></title>
-
+        <link type="text/css" rel="stylesheet" href="<c:url value="./assets/style/style.css"/>"/>
     </head>
     <body>
         <h1><c:out value="${recette.titre}"/></h1>
@@ -15,14 +15,14 @@
         </c:if>
 
         <p>Difficulté : <c:out value="${recette.difficulte}"/>/5</p>
-
+        <p>Vote : </p>
         <h2>Ingrédients</h2>
         <p><c:out value="${recette.ingredients}"/></p>
 
         <h2>Préparation</h2>
         <p><c:out value="${recette.description}"/></p>
 
-        <button class="btn-contact"> Jaime </button>
+        <button class="btn-contact" > Jaime </button>
         <button class="btn-contact"> Jaime po </button>
 
         <br>
@@ -39,8 +39,11 @@
         <c:forEach var="commentaire" items="${commentaires}">
 
             <p>
+                
                 <strong>Utilisateur n°<c:out value="${commentaire.idAuteur}"/></strong> :
                 <c:out value="${commentaire.contenuAffiche}"/>
+                <c:out value="${commentaire.getDateCreation()}"/>
+                
             </p>
 
         </c:forEach>

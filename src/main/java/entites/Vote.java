@@ -17,17 +17,22 @@ public class Vote implements Identifiable{
     
     public Vote(){
         }
+
+    public Vote(int id_utilisateur, int id_recette, boolean vote) {
+        this.id_utilisateur = id_utilisateur;
+        this.id_recette = id_recette;
+        this.vote = vote;
+    }
     
     public boolean estPositif() {
-        return true;
+        return vote;
     }
 
-    @Override
     public Integer getId() {
         return id;
     }
 
-    public void setId(int id) {
+    public void setId(Integer id) {
         this.id = id;
     }
 
@@ -54,11 +59,8 @@ public class Vote implements Identifiable{
     public void setVote(boolean vote) {
         this.vote = vote;
     }
-
-    @Override
-    public void setId(Integer id) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
-    }
     
+    
+
     
 }
