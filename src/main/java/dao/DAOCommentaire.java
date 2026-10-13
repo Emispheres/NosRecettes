@@ -8,12 +8,12 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 
 /**
- * DAO des commentaires, dans le même style que DAORecette.
- * Les opérations génériques (recherche par id, suppression...) sont celles
- * héritées de DAO.
+ * DAO des commentaires, dans le même style que DAORecette. Les opérations
+ * génériques (recherche par id, suppression...) sont celles héritées de DAO.
  */
 public class DAOCommentaire extends DAO<Commentaire> {
 
@@ -43,6 +43,7 @@ public class DAOCommentaire extends DAO<Commentaire> {
     protected PreparedStatement createInsertStatement(Commentaire commentaire) throws DBConnectionException {
         String sql = "INSERT INTO " + table + " (contenu, id_auteur, id_recette) VALUES (?, ?, ?)";
         try {
+            
             PreparedStatement stmt = DBConnection.getConnection().prepareStatement(sql, PreparedStatement.RETURN_GENERATED_KEYS);
             stmt.setString(1, commentaire.getContenu());
             stmt.setInt(2, commentaire.getIdAuteur());
@@ -59,6 +60,7 @@ public class DAOCommentaire extends DAO<Commentaire> {
         String sql = "UPDATE " + table
                 + " SET contenu = ?, statut = ?, id_auteur = ?, id_recette = ?"
                 + " WHERE " + id_field + " = ?";
+        
         try {
             PreparedStatement stmt = DBConnection.getConnection().prepareStatement(sql);
             stmt.setString(1, commentaire.getContenu());
@@ -71,7 +73,7 @@ public class DAOCommentaire extends DAO<Commentaire> {
             throw new DBConnectionException(ex);
         }
     }
-    
+
     /**
      * Signale un commentaire. Ne fonctionne que s'il est NORMAL.
      */
@@ -80,7 +82,7 @@ public class DAOCommentaire extends DAO<Commentaire> {
     }
 
     /**
-     * Validation par l'administrateur. Le commentaire ne pourra plus être signalé.
+     * Validation par l'administrateur. Le commentaire ne pourra plus être si VALIDE
      */
     public boolean valider(int id) {
         return changerStatut(id, StatutCommentaire.SIGNALE, StatutCommentaire.VALIDE);
@@ -97,5 +99,42 @@ public class DAOCommentaire extends DAO<Commentaire> {
         } catch (SQLException ex) {
             throw new DBConnectionException(ex);
         }
+    }
+    
+    // Liste les commentaires d'une recette, du plus ancien au plus récent
+    public List<Commentaire> listerParRecette(int idRecette) {
+        String sql = "SELECT * FROM commentaire WHERE id_recette = ? ORDER BY date_creation ASC";
+
+        List<Commentaire> liste = new ArrayList<>();
+
+        try (PreparedStatement stmt = DBConnection.getConnection().prepareStatement(sql)) {
+            stmt.setInt(1, idRecette);                  // remplace le "?" par l'id de la recette
+            try (ResultSet rs = stmt.executeQuery()) {
+                while (rs.next()) {                     // pour chaque ligne trouvée
+                    liste.add(createEntity(rs));        // on crée un commentaire et on l'ajoute
+                }
+            }
+        } catch (SQLException ex) {
+            throw new DBConnectionException(ex);
+        }
+        return liste;
+    }
+    
+    // Liste les commentaires d'une recette, du plus ancien au plus récent
+    public List<Commentaire> listerSignales(int idRecette) {
+        String sql = "SELECT * FROM commentaire WHERE id_recette = ? ORDER BY date_creation ASC";
+
+        List<Commentaire> liste = new ArrayList<>();
+        try (PreparedStatement stmt = DBConnection.getConnection().prepareStatement(sql)) {
+            stmt.setInt(1, idRecette);                  // remplace le "?" par l'id de la recette
+            try (ResultSet rs = stmt.executeQuery()) {
+                while (rs.next()) {                     // pour chaque ligne trouvée
+                    liste.add(createEntity(rs));        // on crée un commentaire et on l'ajoute
+                }
+            }
+        } catch (SQLException ex) {
+            throw new DBConnectionException(ex);
+        }
+        return liste;
     }
 }
