@@ -16,7 +16,9 @@ package entites;
  */
 
 public enum StatutCommentaire {
+    
     NORMAL,
     SIGNALE,
     VALIDE
+    
 }

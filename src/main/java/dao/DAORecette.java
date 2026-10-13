@@ -12,6 +12,7 @@ import java.sql.SQLException;
  *
  * @author Guillaume Vergnaud
  */
+
 public class DAORecette extends DAO<Recette> {
     
     public DAORecette() {
