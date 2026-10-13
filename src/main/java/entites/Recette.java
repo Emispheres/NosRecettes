@@ -10,7 +10,7 @@ import java.time.LocalDate;
  * @author Guillaume Vergnaud
  */
 public class Recette implements Identifiable {
-    
+
     private Integer id;
     private int id_utilisateur;
     @NotBlank(message = "Ce champ est obligatoire")
@@ -37,15 +37,18 @@ public class Recette implements Identifiable {
         sb.append("par auteur=").append(id_utilisateur);
         return sb.toString();
     }
-    
+
     // Fait appel à la DAO pour retourner l'objet User complet qui est associé à l'ID stockée.
     public Utilisateur getAuthorBean() {
         return DAOFactory.DAOU().read(id_utilisateur);
     }
-    
+
     // Getters et setters
     @Override
-    public Integer getId() {return id;}
+    public Integer getId() {
+        return id;
+    }
+
     @Override
     public void setId(Integer id) {this.id = id;}
 

@@ -19,7 +19,6 @@ public final class DAOFactory {
         }
         return daoa;
     }
-    
     public static DAOUtilisateur DAOU() {
         if(daou == null) {
             daou = new DAOUtilisateur();
