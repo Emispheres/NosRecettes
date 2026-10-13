@@ -22,38 +22,49 @@ public class DAOVote extends DAO<Vote> {
     }
 
     public boolean existe(int id_utilisateur, int id_recette) {
-        String sql = "SELECT * FROM vote WHERE(id_utilisateur, id_recette) VALUES (?, ?) LIMIT 1";
+        String sql = "SELECT 1 FROM vote WHERE id_utilisateur = ? AND id_recette = ?";
         try (PreparedStatement stmt = DBConnection.getConnection().prepareStatement(sql, PreparedStatement.RETURN_GENERATED_KEYS);) {
             stmt.setInt(1, id_utilisateur);
             stmt.setInt(2, id_recette);
 
             ResultSet rs = stmt.executeQuery();
-
-            if (rs.next()) {
-                return true;
-            } else {
-                return false;
-            }
+            return rs.next();
         } catch (SQLException ex) {
             throw new DBConnectionException(ex);
         }
 
     }
 
-    public int countVote() {
-        String sql = "SELECT COUNT (*) FROM vote WHERE(id_utilisateur, id_recette) VALUES (?, ?)";
-        int count = 0;
+    public int countVote(int id_recette, boolean positif) {
+        String sql = "SELECT COUNT (*) FROM vote WHERE id_recette = ? AND vote_positif = ?";
         try (PreparedStatement stmt = DBConnection.getConnection().prepareStatement(sql)) {
-            ResultSet rs = stmt.executeQuery();
-            if (rs.next()) {
-                count = rs.getInt(1);
+            stmt.setInt(1, id_recette);
+            stmt.setBoolean(2, positif);
+            try (ResultSet rs = stmt.executeQuery()) {
+                if (rs.next()) {
+                    return rs.getInt(1);
+                } else {
+                    return 0;
+                }
             }
-            return count;
         } catch (SQLException ex) {
             throw new DBConnectionException(ex);
         }
     }
 
+//    public int calculRatio(int id_recette) {
+//        String sql = "SELECT COUNT (*) FROM vote WHERE(id_recette) VALUES (?)";
+//        int ratio = 0;
+//        try (PreparedStatement stmt = DBConnection.getConnection().prepareStatement(sql)) {
+//            ResultSet rs = stmt.executeQuery();
+//            if (rs.next()) {
+//                ratio = rs.getInt(1);
+//            }
+//            return count;
+//        } catch (SQLException ex) {
+//            throw new DBConnectionException(ex);
+//        }
+//    }
     @Override
     protected Vote createEntity(ResultSet rs) {
         Vote vote = new Vote();
@@ -99,4 +110,3 @@ public class DAOVote extends DAO<Vote> {
         }
     }
 }
-
