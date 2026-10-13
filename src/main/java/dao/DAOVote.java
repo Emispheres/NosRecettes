@@ -53,8 +53,6 @@ public class DAOVote extends DAO<Vote> {
             throw new DBConnectionException(ex);
         }
     }
-    
-    
 
     @Override
     protected Vote createEntity(ResultSet rs) {
