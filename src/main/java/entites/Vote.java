@@ -27,7 +27,8 @@ public class Vote implements Identifiable{
         return id;
     }
 
-    public void setId(int id) {
+    @Override
+    public void setId(Integer id) {
         this.id = id;
     }
 
@@ -55,10 +56,7 @@ public class Vote implements Identifiable{
         this.vote = vote;
     }
 
-    @Override
-    public void setId(Integer id) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
-    }
+   
     
     
 }
