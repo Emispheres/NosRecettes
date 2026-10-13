@@ -3,7 +3,7 @@
 <html lang="fr">
     <head>
         <meta charset="UTF-8">
-        <title><c:out value="Bravo"/></title>
+        <title><c:out value="${recette.titre}"/></title>
 
     </head>
     <body>
