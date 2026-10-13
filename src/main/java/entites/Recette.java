@@ -5,6 +5,7 @@ import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import java.awt.image.BufferedImage;
 import java.time.LocalDate;
 
 /**
@@ -27,7 +28,7 @@ public class Recette implements Identifiable {
     private int difficulte;
     @NotBlank(message = "Ce champ est obligatoire")
     private String description;
-    private String photo;
+    private BufferedImage photo;
     private LocalDate date;
     
     public Recette() {
@@ -98,11 +99,11 @@ public class Recette implements Identifiable {
         this.description = description;
     }
 
-    public String getPhoto() {
+    public BufferedImage getPhoto() {
         return photo;
     }
 
-    public void setPhoto(String photo) {this.photo = photo;}
+    public void setPhoto(BufferedImage photo) {this.photo = photo;}
     public LocalDate getDate() {return date;}
     public void setDate(LocalDate date) {this.date = date;}
 }

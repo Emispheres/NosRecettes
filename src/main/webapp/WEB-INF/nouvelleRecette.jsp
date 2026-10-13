@@ -14,7 +14,7 @@
         <link rel="stylesheet" href="./assets/style/form.css">
     </head>
     <body>
-        <form method="post" action="nouvelleRecette">
+        <form method="post" action="nouvelleRecette" enctype="multipart/form-data">
             <fieldset>
                 <legend>Inscription</legend>
                 <p>Vous pouvez vous inscrire via ce formulaire.</p>
@@ -33,7 +33,7 @@
                 <span class="error">${requestScope.form.errors.description}</span>
                 
                 <label for="photo">Photo<span class="mandatory">*</span></label>
-                <input type="text" id="photo" name="photo" value="<c:out value="${requestScope.recette.photo}"/>" size="20" maxlength="60" />
+                <input type="file" name="photo" accept="image/*" />
                 <span class="error">${requestScope.form.errors.photo}</span>
                 
                 

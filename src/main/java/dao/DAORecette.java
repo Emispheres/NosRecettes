@@ -3,6 +3,8 @@ package dao;
 import bdd.DBConnection;
 import bdd.DBConnectionException;
 import entites.Recette;
+import java.awt.image.BufferedImage;
+import java.sql.Blob;
 import java.sql.Date;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -50,7 +52,7 @@ public class DAORecette extends DAO<Recette> {
             recette.setIngredients(rs.getString("ingredients"));
             recette.setDifficulte(rs.getInt("difficulte"));
             recette.setIngredients(rs.getString("description"));
-            recette.setIngredients(rs.getString("photo"));
+            recette.setPhoto( (BufferedImage) rs.getBlob("photo"));
             recette.setDate(rs.getDate("date_creation").toLocalDate());
         } catch (SQLException ex) {
             throw new DBConnectionException(ex);
@@ -69,7 +71,7 @@ public class DAORecette extends DAO<Recette> {
             stmt.setString(3, recette.getIngredients());
             stmt.setInt(4, recette.getDifficulte());
             stmt.setString(5, recette.getDescription());
-            stmt.setString(6, recette.getPhoto());
+            stmt.setBlob(6, (Blob) recette.getPhoto());
             stmt.setDate(7, Date.valueOf(recette.getDate()));
             return stmt;
         } catch (SQLException ex) {
@@ -89,7 +91,7 @@ public class DAORecette extends DAO<Recette> {
             stmt.setString(3, recette.getIngredients());
             stmt.setInt(4, recette.getDifficulte());
             stmt.setString(5, recette.getDescription());
-            stmt.setString(6, recette.getPhoto());
+            stmt.setBlob(6, (Blob) recette.getPhoto());
             stmt.setDate(7, Date.valueOf(recette.getDate()));
             stmt.setInt(8, recette.getId());
             return stmt;

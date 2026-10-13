@@ -6,6 +6,7 @@ import entites.Utilisateur;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.ConstraintViolation;
 import jakarta.validation.Validation;
+import java.awt.image.BufferedImage;
 import static java.lang.Integer.parseInt;
 import java.time.LocalDate;
 
@@ -36,7 +37,8 @@ public class NouvelleRecetteForm extends BaseForm {
         }
         catch (NumberFormatException ex) {}
         String descriptionRecette = getParamValue(request, DESCRIPTION);
-        String photoRecette = getParamValue(request, PHOTO);
+        BufferedImage photoRecette;
+        photoRecette = (BufferedImage) getParamValue(request, PHOTO);
         
         
         Recette recette = new Recette();
@@ -44,7 +46,7 @@ public class NouvelleRecetteForm extends BaseForm {
         recette.setIngredients(ingredientsRecette);
         recette.setDifficulte(difficulteRecette);
         recette.setDescription(descriptionRecette);
-        recette.setPhoto(PHOTO);
+        recette.setPhoto(photoRecette);
         
         var titreViolation = validator.validateProperty(recette, "titre");
         var ingredientsViolation = validator.validateProperty(recette, "ingredients");
