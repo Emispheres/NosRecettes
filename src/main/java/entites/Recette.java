@@ -2,6 +2,7 @@ package entites;
 
 import dao.DAOFactory;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import java.time.LocalDate;
 
 /**
@@ -11,14 +12,21 @@ import java.time.LocalDate;
 public class Recette implements Identifiable {
 
     private Integer id;
+    private int id_utilisateur;
     @NotBlank(message = "Ce champ est obligatoire")
     private String titre;
-    private LocalDate date;
-    private int auteur;
     @NotBlank(message = "Ce champ est obligatoire")
-    private String contenu;
-
+    private String ingredients;
+    @NotNull(message = "Ce champ est obligatoire")
+    private int difficulte;
+    @NotBlank(message = "Ce champ est obligatoire")
+    private String description;
+    private String photo;
+    private LocalDate date;
+    
     public Recette() {
+        // Date du jour par défaut à la création
+        date = LocalDate.now();
     }
 
     @Override
@@ -26,14 +34,13 @@ public class Recette implements Identifiable {
         StringBuilder sb = new StringBuilder();
         sb.append(titre);
         sb.append(", publié le ").append(date);
-        sb.append("par auteur=").append(auteur);
-        sb.append(".\n").append(contenu);
+        sb.append("par auteur=").append(id_utilisateur);
         return sb.toString();
     }
 
     // Fait appel à la DAO pour retourner l'objet User complet qui est associé à l'ID stockée.
     public Utilisateur getAuthorBean() {
-        return DAOFactory.DAOU().read(auteur);
+        return DAOFactory.DAOU().read(id_utilisateur);
     }
 
     // Getters et setters
@@ -43,8 +50,14 @@ public class Recette implements Identifiable {
     }
 
     @Override
-    public void setId(Integer id) {
-        this.id = id;
+    public void setId(Integer id) {this.id = id;}
+
+    public int getId_utilisateur() {
+        return id_utilisateur;
+    }
+
+    public void setId_utilisateur(int id_utilisateur) {
+        this.id_utilisateur = id_utilisateur;
     }
 
     public String getTitre() {
@@ -55,28 +68,35 @@ public class Recette implements Identifiable {
         this.titre = titre;
     }
 
-    public LocalDate getDate() {
-        return date;
+    public String getIngredients() {
+        return ingredients;
     }
 
-    public void setDate(LocalDate date) {
-        this.date = date;
+    public void setIngredients(String ingredients) {
+        this.ingredients = ingredients;
     }
 
-    public int getAuteur() {
-        return auteur;
+    public int getDifficulte() {
+        return difficulte;
     }
 
-    public void setAuteur(int auteur) {
-        this.auteur = auteur;
+    public void setDifficulte(int difficulte) {
+        this.difficulte = difficulte;
     }
 
-    public String getContenu() {
-        return contenu;
+    public String getDescription() {
+        return description;
     }
 
-    public void setContenu(String contenu) {
-        this.contenu = contenu;
+    public void setDescription(String description) {
+        this.description = description;
     }
 
+    public String getPhoto() {
+        return photo;
+    }
+
+    public void setPhoto(String photo) {this.photo = photo;}
+    public LocalDate getDate() {return date;}
+    public void setDate(LocalDate date) {this.date = date;}
 }

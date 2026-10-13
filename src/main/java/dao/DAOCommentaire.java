@@ -30,7 +30,7 @@ public class DAOCommentaire extends DAO<Commentaire> {
             commentaire.setContenu(rs.getString("contenu"));
             commentaire.setStatut(StatutCommentaire.valueOf(rs.getString("statut")));
             commentaire.setDateCreation(rs.getTimestamp("date_creation").toLocalDateTime());
-            commentaire.setIdAuteur(rs.getInt("id_auteur"));
+            commentaire.setIdAuteur(rs.getInt("id_utilisateur"));
             commentaire.setIdRecette(rs.getInt("id_recette"));
         } catch (SQLException ex) {
             throw new DBConnectionException(ex);
@@ -41,7 +41,7 @@ public class DAOCommentaire extends DAO<Commentaire> {
     // Le statut (NORMAL) et la date de création sont fournis par les valeurs par défaut de la base
     @Override
     protected PreparedStatement createInsertStatement(Commentaire commentaire) throws DBConnectionException {
-        String sql = "INSERT INTO " + table + " (contenu, id_auteur, id_recette) VALUES (?, ?, ?)";
+        String sql = "INSERT INTO " + table + " (contenu, id_utilisateur, id_recette) VALUES (?, ?, ?)";
         try {
             
             PreparedStatement stmt = DBConnection.getConnection().prepareStatement(sql, PreparedStatement.RETURN_GENERATED_KEYS);
@@ -58,7 +58,7 @@ public class DAOCommentaire extends DAO<Commentaire> {
     @Override
     protected PreparedStatement createUpdateStatement(Commentaire commentaire) throws DBConnectionException {
         String sql = "UPDATE " + table
-                + " SET contenu = ?, statut = ?, id_auteur = ?, id_recette = ?"
+                + " SET contenu = ?, statut = ?, id_utilisateur = ?, id_recette = ?"
                 + " WHERE " + id_field + " = ?";
         
         try {

@@ -22,8 +22,8 @@
         <h2>Préparation</h2>
         <p><c:out value="${recette.description}"/></p>
 
-        <button class="btn-contact">Jaime </button>
-        <button class="btn-contact">Jaime po </button>
+        <button class="btn-contact"> Jaime </button>
+        <button class="btn-contact"> Jaime po </button>
 
         <br>
 

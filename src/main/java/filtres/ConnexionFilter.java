@@ -95,7 +95,7 @@ public class ConnexionFilter implements Filter {
             HttpServletResponse httpResponse = (HttpServletResponse) response;
             HttpSession session = httpRequest.getSession();
             // Si pas de session on revoie sur l'URL de redicrection (qui est l'accueil)
-            if(session.getAttribute("user") == null) {
+            if(session.getAttribute("utilisateur") == null) {
                 httpResponse.sendRedirect(httpRequest.getContextPath() + URL_REDIRECTION);
             }
             

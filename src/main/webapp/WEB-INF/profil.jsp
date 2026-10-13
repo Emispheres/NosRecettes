@@ -15,8 +15,8 @@
     </head>
     <body>
         <h1>Page de profil</h1>
-        <p>Utilisateur : <c:out value="${sessionScope.user.email}"/></p>
-        <p>Mot de passe : <c:out value="${sessionScope.user.password}"/></p>
+        <p>Utilisateur : <c:out value="${sessionScope.utilisateur.email}"/></p>
+        <p>Mot de passe : <c:out value="${sessionScope.utilisateur.password}"/></p>
         <form method="post" action="profil">
             <fieldset>
                 <legend>Changement de mot de passe</legend>

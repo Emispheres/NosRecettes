@@ -30,6 +30,7 @@ public class Recette extends HttpServlet {
     public void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 
         int id;
+        
         try {
             id = Integer.parseInt(request.getParameter("id"));
         } catch (NumberFormatException ex) {
@@ -38,6 +39,7 @@ public class Recette extends HttpServlet {
         }
 
         entites.Recette recette = daoRecette.read(id);
+        
         if (recette == null) {
             response.sendError(HttpServletResponse.SC_NOT_FOUND);
             return;
