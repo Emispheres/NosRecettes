@@ -17,12 +17,13 @@ public class Vote implements Identifiable{
     
     public Vote(){
         }
-    
-    public boolean estPositif() {
-        return true;
-    }
 
-    @Override
+    public Vote(int id_utilisateur, int id_recette, boolean vote) {
+        this.id_utilisateur = id_utilisateur;
+        this.id_recette = id_recette;
+        this.vote = vote;
+    }
+    
     public Integer getId() {
         return id;
     }
@@ -58,5 +59,6 @@ public class Vote implements Identifiable{
 
    
     
+
     
 }
