@@ -4,7 +4,7 @@
     <head>
         <meta charset="UTF-8">
         <title><c:out value="${recette.titre}"/></title>
-        <link type="text/css" rel="stylesheet" href="<c:url value="./assets/style/style.css"/>"/>
+        <link type="text/css" rel="stylesheet" href="<c:url value="/assets/style/style.css"/>"/>
     </head>
     <body>
 
