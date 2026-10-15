@@ -77,19 +77,23 @@ public class Recette extends HttpServlet {
         }
 
         Utilisateur tempUser = (Utilisateur) request.getSession().getAttribute("utilisateur");
+
+        if (tempUser == null) {
+            response.sendRedirect(request.getContextPath() + "/connexion");
+            return;
+        }
+
         vote.setId_utilisateur(tempUser.getId());
         vote.setId_recette(id);
         vote.setVote(valeurVote);
 
-        
-        if(!daoVote.existe(tempUser.getId(),id)){
-            
+        if (!daoVote.existe(tempUser.getId(), id)) {
+
             daoVote.save(vote);
-        
+
         }
-               
-        this.getServletContext().getRequestDispatcher(VUE).forward(request,
-                response);
+
+        response.sendRedirect(request.getContextPath() + "/recette?id=" + id);
 
     }
 
