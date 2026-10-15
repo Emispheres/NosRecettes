@@ -31,38 +31,47 @@
         <p><c:out value="${recette.description}"/></p>
 
 
-        <form method="post" action="Recette">
-            <input type="checkbox"  name="vote" class="hidden" checked/>
-            <button type="submit" name="votePositif" value="Recette" class="btn-contact">Jaime</button>
+        <form method="post" action="recette">
+            <input type="hidden" name="id" value="${recette.id}">
+            <input type="hidden" name="vote" value="true">
+            <button type="submit" class="btn-contact">J'aime</button>
         </form>
-        <form method="post" action="Recette">
-            <input type="checkbox"  name="vote" class="hidden"/>
-            <button type="submit" name="voteNegatif" value="Recette" class="btn-contact">Jaime po</button>
+        <form method="post" action="recette">
+            <input type="hidden" name="id" value="${recette.id}">
+            <input type="hidden" name="vote" value="false">
+            <button type="submit" class="btn-contact">J'aime pas</button>
         </form>
 
         <br>
 
         <h2>Commentaires</h2>
-        <form method="post" action="inscription">
 
-            <fieldset>
-                <legend>Ecrire un commentaire </legend>
-                <input type="text" id="commentaire" name="commentaire" 
-                       value="<c:out value="${requestScope.commentaire}"/>" 
-                       size="20" maxlength="60"/>
-                <br />
-            </fieldset>
+        <c:if test="${not empty sessionScope.utilisateur}">
+            <form method="post" action="${pageContext.request.contextPath}/commentaire">
+                <input type="hidden" name="idRecette" value="${recette.id}">
+                <fieldset>
+                    <legend>Écrire un commentaire</legend>
+                    <textarea name="contenu" rows="3" cols="40" maxlength="1000" required></textarea>
+                    <br>
+                    <button type="submit">Publier</button>
+                </fieldset>
+            </form>
+        </c:if>
 
-        </form>
-        <h2>Commentaires</h2>
         <c:forEach var="commentaire" items="${commentaires}">
-
-            <p>
+            <div>
                 <strong>Utilisateur n°<c:out value="${commentaire.idAuteur}"/></strong> :
                 <c:out value="${commentaire.contenuAffiche}"/>
                 <c:out value="${commentaire.getDateCreation()}"/>
-            </p>
 
+                <c:if test="${commentaire.signalable}">
+                    <form method="post" action="${pageContext.request.contextPath}/signaler" style="display:inline">
+                        <input type="hidden" name="idCommentaire" value="${commentaire.id}">
+                        <input type="hidden" name="idRecette" value="${recette.id}">
+                        <button type="submit">Signaler</button>
+                    </form>
+                </c:if>
+            </div>
         </c:forEach>
 
         <c:if test="${empty commentaires}">

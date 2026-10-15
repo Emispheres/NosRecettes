@@ -23,7 +23,7 @@ public class Commentaire implements Identifiable {
     private int idRecette;
     private String contenu;
     private StatutCommentaire statut = StatutCommentaire.NORMAL;
-    private LocalDateTime dateCreation;
+    private LocalDateTime dateCreation ;
 
     // Remplis uniquement par les requêtes avec jointure sur utilisateur (affichage)
     private String emailAuteur;

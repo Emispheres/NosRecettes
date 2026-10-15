@@ -21,12 +21,10 @@ public class DAOVote extends DAO<Vote> {
         super("vote", "id");
     }
 
-    
-/*************************************************
- * Fonctions de base
- *************************************************
- */
-
+    /**
+     * ***********************************************
+     * Fonctions de base ************************************************
+     */
     public int countVote(int id_recette, boolean positif) {
         String sql = "SELECT COUNT (*) FROM vote WHERE id_recette = ? AND vote_positif = ?";
         try (PreparedStatement stmt = DBConnection.getConnection().prepareStatement(sql)) {
@@ -100,8 +98,7 @@ public class DAOVote extends DAO<Vote> {
             throw new DBConnectionException(ex);
         }
     }
-    
-    
+
     public boolean existe(int id_utilisateur, int id_recette) {
         String sql = "SELECT * FROM vote WHERE id_auteur = ? AND id_recette = ? LIMIT 1 ";
         try (PreparedStatement stmt = DBConnection.getConnection().prepareStatement(sql, PreparedStatement.RETURN_GENERATED_KEYS);) {
@@ -120,7 +117,7 @@ public class DAOVote extends DAO<Vote> {
             throw new DBConnectionException(ex);
         }
     }
-    
+
     // Emile
     public int compterVotes(int idRecette) {
         String sql = "SELECT COUNT(*) FROM vote WHERE id_recette = ?";
@@ -134,14 +131,14 @@ public class DAOVote extends DAO<Vote> {
 
     // compter nombre de vote
     public int compter(String sql, int idRecette) {
-        
+
         try (PreparedStatement stmt = DBConnection.getConnection().prepareStatement(sql)) {
             stmt.setInt(1, idRecette);
             try (ResultSet rs = stmt.executeQuery()) {
                 rs.next();
                 return rs.getInt(1);
             }
-            
+
         } catch (SQLException ex) {
             throw new DBConnectionException(ex);
         }
@@ -157,6 +154,6 @@ public class DAOVote extends DAO<Vote> {
         }
         return positifs * 100 / total; // SCORE FINAL
     }
-    
+
 
 }
