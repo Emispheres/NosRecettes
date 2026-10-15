@@ -10,13 +10,22 @@
     <head>
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
         <title>Profil</title>
-        <link rel="stylesheet" href="assets/style/style.css">
-        <link rel="stylesheet" href="assets/style/form.css">
+        <link rel="stylesheet" href="./assets/style/style.css">
+        <link rel="stylesheet" href="./assets/style/form.css">
     </head>
     <body>
         <h1>Page de profil</h1>
         <p>Utilisateur : <c:out value="${sessionScope.utilisateur.email}"/></p>
-        <p>Mot de passe : <c:out value="${sessionScope.utilisateur.password}"/></p>
+
+        <h2>Mes recettes</h2>
+        <c:if test="${empty requestScope.mesRecettes}">
+            <p>Vous n'avez pas encore publié de recette.</p>
+        </c:if>
+        <c:forEach items="${requestScope.mesRecettes}" var="recette">
+            <%@ include file="/WEB-INF/jspf/lesrecettes.jspf" %>
+        </c:forEach>
+        <p><a href="<c:url value='/nouvelleRecette'/>">Créer une nouvelle recette</a></p>
+
         <form method="post" action="profil">
             <fieldset>
                 <legend>Changement de mot de passe</legend>

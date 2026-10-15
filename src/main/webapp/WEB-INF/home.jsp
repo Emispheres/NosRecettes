@@ -13,55 +13,29 @@
         <title>Accueil</title>
         <link rel="stylesheet" href="assets/style/style.css">
     </head>
-    <body>
+<body>
         <h1>Bienvenue sur le site</h1>
-        <h2>Voici les recettes : <c:out value="${sessionScope.utilisateur.statut}"/></h2>
 
-
+        <h2>Top 3 des 30 derniers jours</h2>
+        <c:if test="${empty requestScope.top3}">
+            <p>Aucune recette n'a encore été votée ce mois-ci.</p>
+        </c:if>
         <div class="top">
-            <div class="top1">
-                <c:forEach items="${requestScope.top3}" var="recette">
-                    <div class="article">
-                        <h3><c:out value="${top3.titre}"/></h3>
-                        <p class="contenu"><c:out value="${top3.description}"/></p>
-                        <p class="signature"><c:out value="${top3.date}"/> <c:out value="${top3.id_utilisateur}"/></p>
-                    </div>
+            <c:forEach items="${requestScope.top3}" var="recette">
+                <%@ include file="/WEB-INF/jspf/lesrecettes.jspf" %>
+            </c:forEach>
+        </div>
+
+        <h2>Les 10 dernières recettes</h2>
+        <c:if test="${empty requestScope.recettes}">
+            <p>Aucune recette pour le moment.</p>
+        </c:if>
+        <div class="recettes_liste">
+            <div class="gauche">
+                <c:forEach items="${requestScope.recettes}" var="recette">
+                    <%@ include file="/WEB-INF/jspf/lesrecettes.jspf" %>
                 </c:forEach>
             </div>
-            <div class="top2">
-                <p>TOP2</p>
-            </div>
-            <div class="top3">
-                <p>TOP3</p>
-            </div>
         </div>
-    </div>
-
-
-
-    <div class="recettes_liste">
-        <div class="gauche">
-            GAUCHE
-            <c:forEach items="${requestScope.recettes}" var="recette">
-                <div class="article">
-                    <h3><c:out value="${recette.titre}"/></h3>
-                    <p class="contenu"><c:out value="${recette.description}"/></p>
-                    <p class="signature"><c:out value="${recette.date}"/> <c:out value="${recette.id_utilisateur}"/></p>
-                </div>
-            </c:forEach>
-        </div>
-
-        <div class="droite">
-            DROITE
-            <c:forEach items="${requestScope.recettes}" var="recette">
-                <div class="article">
-                    <h3><c:out value="${recette.titre}"/></h3>
-                    <p class="contenu"><c:out value="${recette.description}"/></p>
-                    <p class="signature"><c:out value="${recette.date}"/> <c:out value="${recette.id_utilisateur}"/></p>
-                </div>
-            </c:forEach>
-        </div>
-
-    </div>
-</body>
+    </body>
 </html>

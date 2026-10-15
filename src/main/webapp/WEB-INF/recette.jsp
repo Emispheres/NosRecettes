@@ -4,6 +4,8 @@
     <head>
         <meta charset="UTF-8">
         <title><c:out value="${recette.titre}"/></title>
+        <link rel="stylesheet" href="./assets/style/style.css">
+        <link rel="stylesheet" href="./assets/style/form.css">
 
     </head>
     <body>
@@ -32,7 +34,7 @@
             <fieldset>
                 <legend>Ecrire un commentaire </legend>
                 <input type="text" id="email" name="email" value="<c:out value="${requestScope.commentaire}"/>" size="20" maxlength="60"/>
-                <br />
+                <br/>
             </fieldset>
         </form>
         <h2>Commentaires</h2>
