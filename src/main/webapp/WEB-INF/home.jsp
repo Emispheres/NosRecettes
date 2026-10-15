@@ -11,7 +11,7 @@
     <head>
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
         <title>Accueil</title>
-        <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/style/style.css"/>
+        <link rel="stylesheet" href="./assets/style/style.css">
     </head>
     <body>
         <h1>Bienvenue sur le site</h1>
