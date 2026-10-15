@@ -1,6 +1,7 @@
 package forms;
 
 import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.Part;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -26,5 +27,14 @@ public abstract class BaseForm {
         else {
             return value.trim();
         }
+    }
+    
+    // Methode qui renvoie le nom d'un fichier à partir d'une partie de requête
+    protected static String getFileName( Part part ) {
+        for ( String content : part.getHeader( "content-disposition" ).split( ";" ) ) {
+            if ( content.trim().startsWith( "filename" ) )
+                return content.substring( content.indexOf( "=" ) + 2, content.length() - 1 );
+        }
+        return "Default.file";
     }
 }
