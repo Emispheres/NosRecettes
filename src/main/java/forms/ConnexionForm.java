@@ -21,6 +21,7 @@ public class ConnexionForm extends BaseForm {
     * @return Un bean user hydraté par les données utilisateur.
     */
     public Utilisateur connectUser(HttpServletRequest request) {
+        
         /* Récupération des champs du formulaire */
         String email = getParamValue(request, EMAIL);
         String mdp = getParamValue(request, MDP);

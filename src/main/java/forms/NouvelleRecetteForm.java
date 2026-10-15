@@ -3,9 +3,13 @@ package forms;
 import dao.DAOFactory;
 import entites.Recette;
 import entites.Utilisateur;
+import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.Part;
 import jakarta.validation.ConstraintViolation;
 import jakarta.validation.Validation;
+import java.io.File;
+import java.io.IOException;
 import static java.lang.Integer.parseInt;
 import java.time.LocalDate;
 
@@ -14,11 +18,12 @@ import java.time.LocalDate;
  * @author Guillaume Vergnaud
  */
 public class NouvelleRecetteForm extends BaseForm {
-    private final String TITRE = "titre";
-    private final String INGREDIENTS = "ingredients";
-    private final String DIFFICULTE = "difficulte";
-    private final String DESCRIPTION = "description";
-    private final String PHOTO = "photo";
+    private static final String TITRE = "titre";
+    private static final String INGREDIENTS = "ingredients";
+    private static final String DIFFICULTE = "difficulte";
+    private static final String DESCRIPTION = "description";
+    private static final String PHOTO = "photo";
+    private static final String PHOTO_PATH = "/home/stag/Images/recettes";
     
     
     // Méthode principale
@@ -28,15 +33,14 @@ public class NouvelleRecetteForm extends BaseForm {
         var validator = factory.getValidator();   
         
         // Récupération du contenu du formulaire
+        int difficulteRecette = 0;
         String titreRecette = getParamValue(request, TITRE);
         String ingredientsRecette = getParamValue(request, INGREDIENTS);
-        int difficulteRecette = 0;
+        String descriptionRecette = getParamValue(request, DESCRIPTION);
         try {
             difficulteRecette = parseInt(getParamValue(request, DIFFICULTE));
         }
         catch (NumberFormatException ex) {}
-        String descriptionRecette = getParamValue(request, DESCRIPTION);
-        String photoRecette = getParamValue(request, PHOTO);
         
         
         Recette recette = new Recette();
@@ -44,7 +48,6 @@ public class NouvelleRecetteForm extends BaseForm {
         recette.setIngredients(ingredientsRecette);
         recette.setDifficulte(difficulteRecette);
         recette.setDescription(descriptionRecette);
-        recette.setPhoto(PHOTO);
         
         var titreViolation = validator.validateProperty(recette, "titre");
         var ingredientsViolation = validator.validateProperty(recette, "ingredients");
@@ -84,12 +87,28 @@ public class NouvelleRecetteForm extends BaseForm {
             );
         }
         
+        System.out.println(errors);
         if(errors.isEmpty()) {
             Utilisateur tempUser = (Utilisateur) request.getSession().getAttribute("utilisateur");
             recette.setId_utilisateur(tempUser.getId());
             recette.setDate(LocalDate.now());
+            
+            // Sauvegarde de la photo sur le serveur
+            // Assignation du nom de fichier dans le bean
+            try {
+                Part part = request.getPart(PHOTO);
+                String fileName = getFileName(part);
+                String fullPath = PHOTO_PATH + File.separator + fileName;
+                part.write(fullPath);
+                recette.setPhoto(fileName);
+            }
+            catch (IOException | ServletException ex) {
+                System.getLogger(NouvelleRecetteForm.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+            }
+            
             System.out.println(recette);
             DAOFactory.DAOR().save(recette);
+            
             
             result = "Nouvelle recette créée";
         }

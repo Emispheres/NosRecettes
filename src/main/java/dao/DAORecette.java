@@ -3,6 +3,7 @@ package dao;
 import bdd.DBConnection;
 import bdd.DBConnectionException;
 import entites.Recette;
+import java.sql.Blob;
 import java.sql.Date;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -71,7 +72,7 @@ public class DAORecette extends DAO<Recette> {
             recette.setIngredients(rs.getString("ingredients"));
             recette.setDifficulte(rs.getInt("difficulte"));
             recette.setIngredients(rs.getString("description"));
-            recette.setIngredients(rs.getString("photo"));
+            recette.setPhoto(rs.getString("photo"));
             recette.setDate(rs.getDate("date_creation").toLocalDate());
         } catch (SQLException ex) {
             throw new DBConnectionException(ex);
