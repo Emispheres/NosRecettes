@@ -40,6 +40,7 @@ public class Profil extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
+        
         // Traiter le changement de MDP ici.
         ChangementMDPForm form = new ChangementMDPForm();
         // On récupère un objet User avec le mot de passe mis à jour

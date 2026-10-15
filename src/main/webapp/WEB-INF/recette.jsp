@@ -7,7 +7,7 @@
         <link type="text/css" rel="stylesheet" href="<c:url value="./assets/style/style.css"/>"/>
     </head>
     <body>
-        
+
         <h1><c:out value="${recette.titre}"/></h1>
         <c:if test="${not empty recette.photo}">
             <img src="${pageContext.request.contextPath}/${recette.photo}"
@@ -19,6 +19,7 @@
         <c:if test="${empty nombreVotes}">
             <p>Aucun vote pour le moment.</p>
         </c:if>
+
         <c:if test="${not empty nombreVotes}">
             <p>Score : <c:out value="${score}"/> % (<c:out value="${nombreVotes}"/> votes)</p>
         </c:if>
@@ -30,13 +31,16 @@
         <p><c:out value="${recette.description}"/></p>
 
         <form method="post" action="Recette">
+            <input type="checkbox"  name="vote" class="hidden" checked/>
             <button type="submit" name="votePositif" value="Recette" class="btn-contact">Jaime</button>
-            <button type="submit" name="voteNegatif" value="Recette" class="btn-contact">Jaime po</button>
         </form>
+
+        
         <br>
 
         <h2>Commentaires</h2>
         <form method="post" action="inscription">
+
             <fieldset>
                 <legend>Ecrire un commentaire </legend>
                 <input type="text" id="commentaire" name="commentaire" 
@@ -44,6 +48,7 @@
                        size="20" maxlength="60"/>
                 <br />
             </fieldset>
+
         </form>
         <h2>Commentaires</h2>
         <c:forEach var="commentaire" items="${commentaires}">
@@ -59,5 +64,6 @@
         <c:if test="${empty commentaires}">
             <p>Aucun commentaire pour le moment.</p>
         </c:if>
+
     </body>
 </html>

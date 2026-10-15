@@ -17,6 +17,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import java.io.IOException;
+import static java.lang.System.console;
 
 /**
  *
@@ -60,29 +61,33 @@ public class Recette extends HttpServlet {
     /* Soumission du formulaire => réception et contrôle des données */
     public void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        
+
         /* Récupération de la session depuis la requête */
         HttpSession session = request.getSession();
         Vote vote = new Vote();
-        
+        boolean valeurVote = Boolean.parseBoolean(request.getParameter("vote"));
+
         int id;
-        
+
         try {
             id = Integer.parseInt(request.getParameter("id"));
         } catch (NumberFormatException ex) {
             response.sendError(HttpServletResponse.SC_BAD_REQUEST);
             return;
         }
-        
+
         Utilisateur tempUser = (Utilisateur) request.getSession().getAttribute("utilisateur");
         vote.setId_utilisateur(tempUser.getId());
         vote.setId_recette(id);
+        vote.setVote(valeurVote);
+
         
-        /*
-            Get value vote avec le bouton
-            Appeler la dao pour lui passer l'objet et enregistrer
+        if(!daoVote.existe(tempUser.getId(),id)){
+            
+            daoVote.save(vote);
         
-         */
+        }
+               
         this.getServletContext().getRequestDispatcher(VUE).forward(request,
                 response);
 

@@ -24,10 +24,6 @@ public class Vote implements Identifiable{
         this.vote = vote;
     }
     
-    public boolean estPositif() {
-        return vote;
-    }
-
     public Integer getId() {
         return id;
     }
