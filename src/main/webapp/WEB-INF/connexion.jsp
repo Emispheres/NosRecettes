@@ -10,8 +10,8 @@
     <head>
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
         <title>Connexion</title>
-        <link rel="stylesheet" href=<c:out value="./assets/style/style.css"/>">
-        <link rel="stylesheet" href="./assets/style/form.css">
+        <link rel="stylesheet" href="assets/style/style.css">
+        <link rel="stylesheet" href="assets/style/form.css">
     </head>
     <body>
         <form method="post" action="connexion">

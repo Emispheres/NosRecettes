@@ -82,3 +82,27 @@ p{
 a {
     color: cyan; 
 }
+
+.top, .recettes_liste {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.top1, top2, top3, .gauche, .droite {
+    display:flex;
+    flex-direction: column;
+}
+
+.article {
+    padding: 1rem;
+}
+
+.article h3 {
+    margin: 0.3rem;
+}
+
+.signature {
+    margin-bottom: 0;
+    text-align: right;
+    color:magenta;
+}
