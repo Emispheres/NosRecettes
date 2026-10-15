@@ -28,6 +28,7 @@ public class Vote implements Identifiable{
         return id;
     }
 
+    @Override
     public void setId(Integer id) {
         this.id = id;
     }
@@ -55,6 +56,8 @@ public class Vote implements Identifiable{
     public void setVote(boolean vote) {
         this.vote = vote;
     }
+
+   
     
 
     

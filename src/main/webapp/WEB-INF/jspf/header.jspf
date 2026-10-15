@@ -1,16 +1,21 @@
 <%@ page pageEncoding="UTF-8" %>
 <header>
     <a href="<c:url value="/"/>">Accueil</a>
-    <a href="<c:url value="/inscription"/>">Inscription</a>
+
     <%-- On affiche la connexion que si on est pas connecté --%>
     <c:if test="${empty sessionScope.utilisateur}">
+        <a href="<c:url value="/inscription"/>">Inscription</a>
         <a href="<c:url value="/connexion"/>">Connexion</a>
     </c:if>
     <%-- On affiche le profil et la déconnexion que si on est connecté --%>
     <c:if test="${!empty sessionScope.utilisateur}">
         <a href="<c:url value="/profil"/>">Profil</a>
-        <a href="/publier">Publier une recette</a>
-        <a href="<c:url value="/nouveau"/>">Créer une recette</a>
+        <a href="<c:url value="/nouvelleRecette"/>">Créer une recette</a>
         <a href="<c:url value="/deconnexion"/>">Deconnexion</a>
+
+
+    </c:if>
+    <c:if test="${sessionScope.utilisateur.statut.name() == 'ADMIN'}">
+        <a href="<c:url value="/admin"/>">Admin</a>
     </c:if>
 </header>

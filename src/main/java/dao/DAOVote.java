@@ -21,11 +21,58 @@ public class DAOVote extends DAO<Vote> {
         super("vote", "id");
     }
 
+<<<<<<< HEAD
     
 /*************************************************
  * Fonctions de base
  *************************************************
  */
+=======
+    public boolean existe(int id_utilisateur, int id_recette) {
+        String sql = "SELECT 1 FROM vote WHERE id_utilisateur = ? AND id_recette = ?";
+        try (PreparedStatement stmt = DBConnection.getConnection().prepareStatement(sql, PreparedStatement.RETURN_GENERATED_KEYS);) {
+            stmt.setInt(1, id_utilisateur);
+            stmt.setInt(2, id_recette);
+
+            ResultSet rs = stmt.executeQuery();
+            return rs.next();
+        } catch (SQLException ex) {
+            throw new DBConnectionException(ex);
+        }
+
+    }
+
+    public int countVote(int id_recette, boolean positif) {
+        String sql = "SELECT COUNT (*) FROM vote WHERE id_recette = ? AND vote_positif = ?";
+        try (PreparedStatement stmt = DBConnection.getConnection().prepareStatement(sql)) {
+            stmt.setInt(1, id_recette);
+            stmt.setBoolean(2, positif);
+            try (ResultSet rs = stmt.executeQuery()) {
+                if (rs.next()) {
+                    return rs.getInt(1);
+                } else {
+                    return 0;
+                }
+            }
+        } catch (SQLException ex) {
+            throw new DBConnectionException(ex);
+        }
+    }
+
+//    public int calculRatio(int id_recette) {
+//        String sql = "SELECT COUNT (*) FROM vote WHERE(id_recette) VALUES (?)";
+//        int ratio = 0;
+//        try (PreparedStatement stmt = DBConnection.getConnection().prepareStatement(sql)) {
+//            ResultSet rs = stmt.executeQuery();
+//            if (rs.next()) {
+//                ratio = rs.getInt(1);
+//            }
+//            return count;
+//        } catch (SQLException ex) {
+//            throw new DBConnectionException(ex);
+//        }
+//    }
+>>>>>>> main
     @Override
     protected Vote createEntity(ResultSet rs) {
         Vote vote = new Vote();
@@ -70,6 +117,7 @@ public class DAOVote extends DAO<Vote> {
             throw new DBConnectionException(ex);
         }
     }
+<<<<<<< HEAD
     
     
     public boolean existe(int id_utilisateur, int id_recette) {
@@ -128,4 +176,6 @@ public class DAOVote extends DAO<Vote> {
         return positifs * 100 / total; // SCORE FINAL
     }
     
+=======
+>>>>>>> main
 }
