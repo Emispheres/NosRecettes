@@ -1,47 +1,81 @@
 <%-- 
     Document   : profil
-    Created on : 1 oct. 2026, 16:07:46
-    Author     : Guillaume Vergnaud
+    Page de profil (accès réservé aux connectés par ConnexionFilter) :
+    mes recettes avec leur score, changement de mot de passe, désinscription.
 --%>
-
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <!DOCTYPE html>
-<html>
+<html lang="fr">
     <head>
-        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-        <title>Profil</title>
-        <link rel="stylesheet" href="./assets/style/style.css">
-        <link rel="stylesheet" href="./assets/style/form.css">
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Mon profil - Les Meilleures Recettes</title>
+        <link rel="stylesheet" href="<c:url value='/assets/style/style.css'/>">
     </head>
     <body>
-        <h1>Page de profil</h1>
-        <p>Utilisateur : <c:out value="${sessionScope.utilisateur.email}"/></p>
 
-        <h2>Mes recettes</h2>
-        <c:if test="${empty requestScope.mesRecettes}">
-            <p>Vous n'avez pas encore publié de recette.</p>
-        </c:if>
-        <c:forEach items="${requestScope.mesRecettes}" var="recette">
-            <%@ include file="/WEB-INF/jspf/lesrecettes.jspf" %>
-        </c:forEach>
-        <p><a href="<c:url value='/nouvelleRecette'/>">Créer une nouvelle recette</a></p>
+        <main class="conteneur">
+            <h1>Mon profil</h1>
+            <p>Connecté en tant que <strong><c:out value="${sessionScope.utilisateur.email}"/></strong></p>
 
-        <form method="post" action="profil">
-            <fieldset>
-                <legend>Changement de mot de passe</legend>
-                <label for="currentPassword">Mot de passe actuel</label>
-                <input type="password" id="currentPassword" name="currentPassword" value="" size="20" maxlength="20" />
-                <span class="error">${requestScope.form.errors.currentPassword}</span>
-                <br>
-                <label for="newPassword">Nouveau mot de passe</label>
-                <input type="password" id="newPassword" name="newPassword" value="" size="20" maxlength="20" />
-                <span class="error">${requestScope.form.errors.newPassword}</span>
-                <br>
-                <label for="newPasswordConf">Confirmer nouveau mot de passe</label>
-                <input type="password" id="newPasswordConf" name="newPasswordConf" value="" size="20" maxlength="20" />
-                <br /><input type="submit" value="Valider" class="noLabel" />
-                <p class="${empty requestScope.form.errors ? 'success' : 'error'}">${requestScope.form.result}</p>
-            </fieldset>
-        </form>
+            <section>
+                <div class="titre-section">
+                    <h2>Mes recettes</h2>
+                    <a class="bouton" href="<c:url value='/nouvelleRecette'/>">+ Proposer une recette</a>
+                </div>
+                <c:choose>
+                    <c:when test="${empty requestScope.mesRecettes}">
+                        <p class="vide">Vous n'avez pas encore proposé de recette.</p>
+                    </c:when>
+                    <c:otherwise>
+                        <div class="grille">
+                            <c:forEach items="${requestScope.mesRecettes}" var="recette">
+                                <%@include file="/WEB-INF/jspf/lesrecettes.jspf"%>
+                            </c:forEach>
+                        </div>
+                    </c:otherwise>
+                </c:choose>
+            </section>
+
+            <section class="profil-colonnes">
+                <form class="formulaire" method="post" action="<c:url value='/profil'/>">
+                    <h2>Changer mon mot de passe</h2>
+
+                    <div class="champ">
+                        <label for="currentPassword">Mot de passe actuel</label>
+                        <input type="password" id="currentPassword" name="currentPassword" maxlength="20">
+                        <span class="error">${requestScope.form.errors.currentPassword}</span>
+                    </div>
+
+                    <div class="champ">
+                        <label for="newPassword">Nouveau mot de passe</label>
+                        <input type="password" id="newPassword" name="newPassword" maxlength="20">
+                        <span class="error">${requestScope.form.errors.newPassword}</span>
+                    </div>
+
+                    <div class="champ">
+                        <label for="newPasswordConf">Confirmer le nouveau mot de passe</label>
+                        <input type="password" id="newPasswordConf" name="newPasswordConf" maxlength="20">
+                    </div>
+
+                    <button type="submit" class="bouton">Valider</button>
+
+                    <c:if test="${!empty requestScope.form}">
+                        <p class="message ${empty requestScope.form.errors ? 'success' : 'error'}"><c:out value="${requestScope.form.result}"/></p>
+                    </c:if>
+                </form>
+
+                <%-- L'administrateur ne peut pas se désinscrire --%>
+                <c:if test="${sessionScope.utilisateur.statut.name() != 'ADMIN'}">
+                    <form class="formulaire formulaire-danger" method="post" action="<c:url value='/desinscription'/>"
+                          onsubmit="return confirm('Voulez-vous vraiment vous désinscrire ? Votre compte sera désactivé et vous ne pourrez plus vous connecter.');">
+                        <h2>Me désinscrire</h2>
+                        <p>Votre compte sera désactivé : vous ne pourrez plus vous connecter.
+                            Vos commentaires resteront affichés.</p>
+                        <button type="submit" class="bouton bouton-danger">Me désinscrire</button>
+                    </form>
+                </c:if>
+            </section>
+        </main>
     </body>
 </html>
