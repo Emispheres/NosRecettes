@@ -15,7 +15,7 @@
     </head>
     <body>
         <h1>Bienvenue sur le site</h1>
-        <h2>Voici les recettes :</h2>
+        <h2>Voici les recettes : <c:out value="${sessionScope.utilisateur.statut}"/></h2>
 
 
         <div class="top">

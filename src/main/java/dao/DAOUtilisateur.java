@@ -15,13 +15,13 @@ import java.sql.SQLException;
 public class DAOUtilisateur extends DAO<Utilisateur> {
 
     public DAOUtilisateur() {
-        super("utilisateur","id");
+        super("utilisateur", "id");
     }
-    
+
     @Override
     protected Utilisateur createEntity(ResultSet rs) {
         Utilisateur utilisateur = new Utilisateur();
-        
+
         try {
             utilisateur.setId(rs.getInt(id_field));
             utilisateur.setEmail(rs.getString("email"));
@@ -64,25 +64,60 @@ public class DAOUtilisateur extends DAO<Utilisateur> {
             throw new DBConnectionException(ex);
         }
     }
-    
+
     /**
      * Retourne un bean User d'après un email fourni
+     *
      * @param email l'email correspondant
      * @return un objet de type User ou Null si introuvable
      */
     public Utilisateur readByEmail(String email) {
         Utilisateur utilisateur = new Utilisateur();
         // On ne prend que le premier vu que l'email doit être unique
-        String sql = "SELECT * FROM "+table+" WHERE email=? LIMIT 1";
-        try(PreparedStatement stmt = DBConnection.getConnection().prepareStatement(sql)) {
+        String sql = "SELECT * FROM " + table + " WHERE email=? LIMIT 1";
+        try (PreparedStatement stmt = DBConnection.getConnection().prepareStatement(sql)) {
             stmt.setString(1, email);
             ResultSet rs = stmt.executeQuery();
-            if(rs.next()) {
+            if (rs.next()) {
                 utilisateur = createEntity(rs);
             }
             return utilisateur;
+        } catch (SQLException ex) {
+            throw new DBConnectionException(ex);
         }
-        catch(SQLException ex) {
+    }
+
+    private boolean changerStatut(int id, StatutUtilisateur ancien, StatutUtilisateur nouveau) {
+        String sql = "UPDATE" + table + "SET statut = ? WHERE " + id_field + " = ? AND statut = ?";
+        try (PreparedStatement stmt = DBConnection.getConnection().prepareStatement(sql)) {
+            stmt.setString(1, nouveau.name());
+            stmt.setInt(2, id);
+            stmt.setString(3, ancien.name());
+            return stmt.executeUpdate() >0;
+        } catch (SQLException ex) {
+            throw new DBConnectionException(ex);
+        }
+    }
+
+    public boolean reactiver(int id) {
+        return changerStatut(id, StatutUtilisateur.DESACTIVE, StatutUtilisateur.ACTIF);
+    }
+
+    public boolean desactiver(int id) {
+        return changerStatut(id, StatutUtilisateur.ACTIF, StatutUtilisateur.DESACTIVE);
+    }
+
+    
+    // supprimer "cache" juste l'user, on garde l'email en base pour empecher la réinscription
+    public boolean supprimer(int id) {
+        String sql = "UPDATE " + table + " SET statut = ? WHERE " + id_field + " = ? AND statut IN (?, ?)";
+        try (PreparedStatement stmt = DBConnection.getConnection().prepareStatement(sql)) {
+            stmt.setString(1, StatutUtilisateur.SUPPRIME.name());
+            stmt.setInt(2, id);
+            stmt.setString(3, StatutUtilisateur.ACTIF.name());
+            stmt.setString(4, StatutUtilisateur.DESACTIVE.name());
+            return stmt.executeUpdate() >0;
+        } catch (SQLException ex) {
             throw new DBConnectionException(ex);
         }
     }

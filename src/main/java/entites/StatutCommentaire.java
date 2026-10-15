@@ -16,9 +16,17 @@ package entites;
  */
 
 public enum StatutCommentaire {
+    NORMAL("Normal"), SIGNALE("Signalé"), VALIDE("Valide");
     
-    NORMAL,
-    SIGNALE,
-    VALIDE
+    private final String statut;
+    
+    private StatutCommentaire(String statut) {
+        this.statut = statut;
+    }
+    
+    @Override 
+    public String toString() {
+        return this.statut;
+    }
     
 }

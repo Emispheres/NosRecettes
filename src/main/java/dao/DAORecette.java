@@ -14,7 +14,6 @@ import java.util.List;
  *
  * @author Guillaume Vergnaud
  */
-
 public class DAORecette extends DAO<Recette> {
 
     public DAORecette() {
@@ -22,10 +21,12 @@ public class DAORecette extends DAO<Recette> {
     }
 
     public List<Recette> top3() {
-        String sql = "SELECT * FROM recette r, recette r1"
-                + "WHERE (DATEDIFF(NOW(), r.date_creation) < 30)"
-                + "AND (DATEDIFF(NOW(), r1.date_creation) < 30) "
-                + "HAVING (r.vote = MAX(r1.vote))"
+        String sql = "SELECT r.*, SUM(v.vote_positif) / COUNT(v.id) AS score "
+                + "FROM recette r "
+                + "JOIN vote v ON v.id_recette = r.id "
+                + "WHERE DATEDIFF(NOW(), r.date_creation) < 30 "
+                + "GROUP BY r.id "
+                + "ORDER BY score DESC, COUNT(v.id) DESC "
                 + "LIMIT 3";
         List<Recette> top = new ArrayList<>();
         try (PreparedStatement stmt = DBConnection.getConnection().prepareStatement(sql)) {
@@ -34,6 +35,26 @@ public class DAORecette extends DAO<Recette> {
                 top.add(createEntity(rs));
             }
             return top;
+        } catch (SQLException ex) {
+            throw new DBConnectionException(ex);
+        }
+    }
+
+    
+    // on doit effectuer en plusieurs fois car delete ne peut se faire que dans une table
+    public void supprimerRecette(int id_recette) {
+        String sql = "DELETE FROM vote WHERE id_recette = ?";
+        try (PreparedStatement stmt = DBConnection.getConnection().prepareStatement(sql)) {
+            stmt.setInt(1, id_recette);
+            stmt.executeUpdate();
+        } catch (SQLException ex) {
+            throw new DBConnectionException(ex);
+        }
+        String sql2 = "DELETE FROM commentaire WHERE id_recette = ?";
+        try (PreparedStatement stmt = DBConnection.getConnection().prepareStatement(sql2)) {
+            stmt.setInt(1, id_recette);
+            stmt.executeUpdate();
+            delete(id_recette);
         } catch (SQLException ex) {
             throw new DBConnectionException(ex);
         }
