@@ -28,7 +28,7 @@ public class Recette implements Identifiable {
     private int difficulte;
     @NotBlank(message = "Ce champ est obligatoire")
     private String description;
-    private BufferedImage photo;
+    private String photo;
     private LocalDate date;
     
     public Recette() {
@@ -99,11 +99,11 @@ public class Recette implements Identifiable {
         this.description = description;
     }
 
-    public BufferedImage getPhoto() {
+    public String getPhoto() {
         return photo;
     }
 
-    public void setPhoto(BufferedImage photo) {this.photo = photo;}
+    public void setPhoto(String photo) {this.photo = photo;}
     public LocalDate getDate() {return date;}
     public void setDate(LocalDate date) {this.date = date;}
 }
