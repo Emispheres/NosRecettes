@@ -10,3 +10,4 @@ body {
 header, fieldset, .article, table {
     border: 3px solid transparent;
     border-radius: 14px;
+}
