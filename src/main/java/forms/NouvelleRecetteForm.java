@@ -52,7 +52,7 @@ public class NouvelleRecetteForm extends BaseForm {
             recette.setId_utilisateur(tempUser.getId());
             recette.setDate(LocalDate.now());
             System.out.println(recette);
-            DAOFactory.DAOA().save(recette);
+            DAOFactory.DAOR().save(recette);
             
             result = "Nouvelle recette créé";
         }

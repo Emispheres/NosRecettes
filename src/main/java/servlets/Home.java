@@ -31,9 +31,9 @@ public class Home extends HttpServlet {
             throws ServletException, IOException {
         
         // Chargement des articles à afficher.
-        var listeRecettes = DAOFactory.DAOA().list();        
+        var listeRecettes = DAOFactory.DAOR().list();        
         request.setAttribute("recettes", listeRecettes);
-        request.setAttribute("top3", DAOFactory.DAOA().top3());
+        request.setAttribute("top3", DAOFactory.DAOR().top3());
         this.getServletContext().getRequestDispatcher(VUE).forward(request, response);
     }
 
