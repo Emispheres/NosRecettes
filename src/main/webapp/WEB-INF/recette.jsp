@@ -30,11 +30,15 @@
         <h2>Préparation</h2>
         <p><c:out value="${recette.description}"/></p>
 
+        
         <form method="post" action="Recette">
             <input type="checkbox"  name="vote" class="hidden" checked/>
             <button type="submit" name="votePositif" value="Recette" class="btn-contact">Jaime</button>
         </form>
-
+        <form method="post" action="Recette">
+            <input type="checkbox"  name="vote" class="hidden"/>
+            <button type="submit" name="voteNegatif" value="Recette" class="btn-contact">Jaime po</button>
+        </form>
         
         <br>
 
