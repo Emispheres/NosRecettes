@@ -1,4 +1,8 @@
-
+<%-- 
+    Document   : home
+    Created on : 12 oct. 2026, 12:02:32
+    Author     : Guillaume Vergnaud
+--%>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <!DOCTYPE html>
 <html lang="fr">

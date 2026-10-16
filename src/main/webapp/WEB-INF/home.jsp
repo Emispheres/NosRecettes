@@ -1,4 +1,8 @@
-
+<%-- 
+    Document   : home
+    Created on : 12 oct. 2026, 12:02:32
+    Author     : Guillaume Vergnaud
+--%>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <!DOCTYPE html>
 <html lang="fr">
@@ -18,37 +22,33 @@
 
             <section>
                 <h2>Le top 3 des 30 derniers jours</h2>
-                <c:choose>
-                    <c:when test="${empty requestScope.top3}">
-                        <p class="vide">Aucune recette récente n'a encore reçu de vote.</p>
-                    </c:when>
-                    <c:otherwise>
-                        <div class="grille">
-                            <c:forEach items="${requestScope.top3}" var="recette">
-                                <%@include file="/WEB-INF/jspf/lesrecettes.jspf"%>
-                            </c:forEach>
-                        </div>
-                    </c:otherwise>
-                </c:choose>
+                <c:if test="${empty requestScope.top3}">
+                    <p class="vide">Aucune recette récente n'a encore reçu de vote.</p>
+                </c:if>
+                <c:if test="${!empty requestScope.top3}">
+                    <div class="grille">
+                        <c:forEach items="${requestScope.top3}" var="recette">
+                            <%@include file="/WEB-INF/jspf/lesrecettes.jspf"%>
+                        </c:forEach>
+                    </c:if>
+                </div>
+
             </section>
 
             <section>
                 <h2>Les dernières recettes</h2>
-                <c:choose>
-                    <c:when test="${empty requestScope.recettes}">
+                    <c:if test="${empty requestScope.recettes}">
                         <p class="vide">Aucune recette pour le moment. Soyez le premier à en proposer une !</p>
-                    </c:when>
-                    <c:otherwise>
+                    </c:if>
+                    <c:if test="${!empty requestScope.recettes}">
                         <div class="grille">
                             <c:forEach items="${requestScope.recettes}" var="recette">
                                 <%@include file="/WEB-INF/jspf/lesrecettes.jspf"%>
                             </c:forEach>
                         </div>
-                    </c:otherwise>
-                </c:choose>
+                    </c:if>
             </section>
         </main>
 
-        <%@include file="/WEB-INF/jspf/footer.jspf"%>
     </body>
 </html>

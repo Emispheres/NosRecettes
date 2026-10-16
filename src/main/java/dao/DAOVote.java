@@ -21,28 +21,6 @@ public class DAOVote extends DAO<Vote> {
         super("vote", "id");
     }
 
-    /**
-     * ***********************************************
-     * Fonctions de base ************************************************
-     */
-    public int countVote(int id_recette, boolean positif) {
-        String sql = "SELECT COUNT (*) FROM vote WHERE id_recette = ? AND vote_positif = ?";
-        try (PreparedStatement stmt = DBConnection.getConnection().prepareStatement(sql)) {
-            stmt.setInt(1, id_recette);
-            stmt.setBoolean(2, positif);
-            try (ResultSet rs = stmt.executeQuery()) {
-                if (rs.next()) {
-                    return rs.getInt(1);
-                } else {
-                    return 0;
-                }
-            }
-        } catch (SQLException ex) {
-            throw new DBConnectionException(ex);
-        }
-    }
-
-    
     @Override
     protected Vote createEntity(ResultSet rs) {
         Vote vote = new Vote();
@@ -73,7 +51,6 @@ public class DAOVote extends DAO<Vote> {
         }
     }
 
-    
     @Override
     protected PreparedStatement createUpdateStatement(Vote entity) throws DBConnectionException {
         String sql = "UPDATE vote SET id_auteur = ?, id_recette = ?"
@@ -88,9 +65,26 @@ public class DAOVote extends DAO<Vote> {
             throw new DBConnectionException(ex);
         }
     }
-    
-    
-        public boolean existe(int id_utilisateur, int id_recette) {
+
+    public int countVote(int id_recette, boolean positif) {
+        String sql = "SELECT COUNT (*) FROM vote WHERE id_recette = ? AND vote_positif = ?";
+        try (PreparedStatement stmt = DBConnection.getConnection().prepareStatement(sql)) {
+            stmt.setInt(1, id_recette);
+            stmt.setBoolean(2, positif);
+            try (ResultSet rs = stmt.executeQuery()) {
+                if (rs.next()) {
+                    return rs.getInt(1);
+                } else {
+                    return 0;
+                }
+            }
+        } catch (SQLException ex) {
+            throw new DBConnectionException(ex);
+        }
+    }
+
+    // on regarde dans la bdd si le vote de l'user existe déjà
+    public boolean existe(int id_utilisateur, int id_recette) {
         String sql = "SELECT * FROM vote WHERE id_auteur = ? AND id_recette = ? LIMIT 1 ";
         try (PreparedStatement stmt = DBConnection.getConnection().prepareStatement(sql, PreparedStatement.RETURN_GENERATED_KEYS);) {
             stmt.setInt(1, id_utilisateur);
@@ -139,6 +133,5 @@ public class DAOVote extends DAO<Vote> {
         }
         return positifs * 100 / total; // SCORE FINAL
     }
-
 
 }

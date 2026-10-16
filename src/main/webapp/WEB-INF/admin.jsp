@@ -84,8 +84,6 @@
                         <td><c:out value="${utilisateur.email}"/></td>
                         <td><c:out value="${utilisateur.statut}"/></td>
                         <td>
-                            <%-- statut.name() = nom technique de l'enum (ACTIF...),
-                                 alors que ${utilisateur.statut} affiche le libellé ("Actif") --%>
                             <c:set var="statut" value="${utilisateur.statut.name()}"/>
 
                             <c:if test="${statut == 'ACTIF'}">
@@ -102,7 +100,6 @@
                                     <input type="submit" value="Réactiver">
                                 </form>
                             </c:if>
-                            <%-- Un compte supprimé n'a plus aucun bouton --%>
                             <c:if test="${statut == 'ACTIF' || statut == 'DESACTIVE'}">
                                 <form method="post" action="<c:url value='/admin'/>" style="display:inline"
                                       onsubmit="return confirm('Supprimer ce compte ? Il ne pourra plus se réinscrire.');">

@@ -23,18 +23,16 @@
                     <h2>Mes recettes</h2>
                     <a class="bouton" href="<c:url value='/nouvelleRecette'/>">+ Proposer une recette</a>
                 </div>
-                <c:choose>
-                    <c:when test="${empty requestScope.mesRecettes}">
+                    <c:if test="${empty requestScope.mesRecettes}">
                         <p class="vide">Vous n'avez pas encore proposé de recette.</p>
-                    </c:when>
-                    <c:otherwise>
+                    </c:if>
+                    <c:if test="${!empty requestScope.mesRecettes}">
                         <div class="grille">
                             <c:forEach items="${requestScope.mesRecettes}" var="recette">
                                 <%@include file="/WEB-INF/jspf/lesrecettes.jspf"%>
                             </c:forEach>
                         </div>
-                    </c:otherwise>
-                </c:choose>
+                    </c:if>
             </section>
 
             <section class="profil-colonnes">

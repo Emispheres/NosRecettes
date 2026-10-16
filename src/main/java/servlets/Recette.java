@@ -115,7 +115,7 @@ public class Recette extends HttpServlet {
 
  
     private String etatVote(entites.Recette recette, Utilisateur utilisateur) {
-        if (!recette.isVotable()) {
+        if (!recette.votable()) {
             return "TERMINE";
         }
         if (utilisateur == null) {

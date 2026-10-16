@@ -41,7 +41,7 @@ public class Recette implements Identifiable {
         date = LocalDate.now();
     }
 
-    public boolean isVotable() {
+    public boolean votable() {
         long joursEcoules = ChronoUnit.DAYS.between(date, LocalDate.now());
         return joursEcoules < 30;
     }
