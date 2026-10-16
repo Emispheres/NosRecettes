@@ -25,7 +25,7 @@
                 </p>
 
                 <c:if test="${!empty requestScope.recette.photo}">
-                    <img class="recette-photo" src="<c:url value='/photos/${requestScope.recette.photo}'/>"
+                    <img class="recette-photo" src="<c:url value='/assets/images/${requestScope.recette.photo}'/>"
                          alt="<c:out value='${requestScope.recette.titre}'/>">
                 </c:if>
 
