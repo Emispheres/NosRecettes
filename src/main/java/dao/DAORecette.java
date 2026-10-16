@@ -70,6 +70,7 @@ public class DAORecette extends DAO<Recette> {
             recette.setId_utilisateur(rs.getInt("id_utilisateur"));
             recette.setTitre(rs.getString("titre"));
             recette.setIngredients(rs.getString("ingredients"));
+            recette.setDescription(rs.getString("description"));
             recette.setDifficulte(rs.getInt("difficulte"));
             recette.setPhoto(rs.getString("photo"));
             recette.setDate(rs.getDate("date_creation").toLocalDate());

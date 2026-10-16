@@ -106,3 +106,8 @@ a {
     text-align: right;
     color:magenta;
 }
+
+
+.recette-photo {
+    max-height: 100vh;
+}

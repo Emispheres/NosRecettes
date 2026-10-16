@@ -3,6 +3,7 @@
 <div class="article">
     <h3><c:out value="${recette.titre}"/></h3>
     <p class="contenu"><c:out value="${recette.description}"/></p>
-<p class="signature"><c:out value="${recette.date}"/> <c:out value="${utilisateur.email}"/></p>
+<p class="signature"><c:out value="${recette.date}"/>
+    par Utilisateur N° <c:out value="${recette.id_utilisateur}"/></p>
 <a href="<c:url value='/recette'><c:param name='id' value='${recette.id}'/></c:url>">Voir</a>
 </div>
