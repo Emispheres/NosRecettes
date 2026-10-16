@@ -123,7 +123,7 @@ public class DAOCommentaire extends DAO<Commentaire> {
         }
         return liste;
     }
-
+    // david
     public List<Commentaire> listerSignales() {
         // on selectionne toutes les colonnes du commentaire et les join avec les utilisateur
         // pour trouver ceux qui sont des commentaires signalés et sortir l'utilisateur
@@ -134,13 +134,13 @@ public class DAOCommentaire extends DAO<Commentaire> {
         List<Commentaire> liste = new ArrayList<>();
 
         try (PreparedStatement stmt = DBConnection.getConnection().prepareStatement(sql)) {
-            stmt.setString(1, StatutCommentaire.SIGNALE.name());                  // remplace le "?" par l'id de la recette
+            stmt.setString(1, StatutCommentaire.SIGNALE.name());
             try (ResultSet rs = stmt.executeQuery()) {
                 while (rs.next()) {
                     Commentaire commentaire = createEntity(rs);
                     commentaire.setEmailAuteur(rs.getString("email_auteur"));
                     commentaire.setAuteurSupprime(StatutUtilisateur.SUPPRIME.name().equals(rs.getString("statut_auteur")));
-                    liste.add(commentaire);        // on crée un commentaire et on l'ajoute
+                    liste.add(commentaire);   
                 }
             }
         } catch (SQLException ex) {
