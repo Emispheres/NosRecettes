@@ -21,7 +21,7 @@
                     <span class="etoiles" title="Difficulté"><c:out value="${requestScope.recette.difficulte}"/></span>
                     · Difficulté <c:out value="${requestScope.recette.difficulte}"/>/5
                     · publiée le <c:out value="${requestScope.recette.date}"/>
-                    · par Utilisateur N°<c:out value="${requestScope.recette.id_utilisateur}"/>
+                    · par <c:out value="${requestScope.email}"/>
                 </p>
 
                 <c:if test="${!empty requestScope.recette.photo}">
@@ -100,7 +100,7 @@
 
                 <c:forEach var="commentaire" items="${commentaires}">
                     <div>
-                        <strong>Utilisateur n°<c:out value="${commentaire.idAuteur}"/></strong> :
+                        <strong><c:out value="${requestScope.email}"/></strong> :
                         <c:out value="${commentaire.contenuAffiche}"/>
                         <c:out value="${commentaire.getDateCreation()}"/>
 

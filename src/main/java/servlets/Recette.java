@@ -36,6 +36,7 @@ public class Recette extends HttpServlet {
     public void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 
         int id;
+        Utilisateur utilisateur;
         try {
             id = Integer.parseInt(request.getParameter("id"));
         } catch (NumberFormatException ex) {
@@ -44,7 +45,8 @@ public class Recette extends HttpServlet {
         }
 
         entites.Recette recette = daoRecette.read(id);
-
+        utilisateur = recette.getAuthorBean();
+        
         if (recette == null) {
             response.sendError(HttpServletResponse.SC_NOT_FOUND);
             return;
@@ -52,6 +54,7 @@ public class Recette extends HttpServlet {
 
         // Transmettre les données à la JSP
         request.setAttribute("recette", recette);
+        request.setAttribute("email", utilisateur.getEmail());
         request.setAttribute("nombreVotes", daoVote.compterVotes(id));
         request.setAttribute("score", daoVote.calculerScore(id));
         request.setAttribute("commentaires", daoCommentaire.listerParRecette(id));
