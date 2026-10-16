@@ -113,7 +113,6 @@ public class Commentaire implements Identifiable {
             return contenu;
         }
 
-        //return auteurSupprime ? TEXTE_SUPPRIME : contenu;
     }
 
     public boolean isSignalable() {
