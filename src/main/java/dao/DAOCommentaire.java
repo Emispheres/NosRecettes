@@ -39,7 +39,9 @@ public class DAOCommentaire extends DAO<Commentaire> {
         return commentaire;
     }
 
-    // Le statut (NORMAL) et la date de création sont fournis par les valeurs par défaut de la base
+    /* Le statut (NORMAL) et la date de création sont fournis par 
+     * les valeurs par défaut de la base
+     */
     @Override
     protected PreparedStatement createInsertStatement(Commentaire commentaire) throws DBConnectionException {
         String sql = "INSERT INTO " + table + " (contenu, id_utilisateur, id_recette) VALUES (?, ?, ?)";
@@ -83,8 +85,8 @@ public class DAOCommentaire extends DAO<Commentaire> {
     }
 
     /**
-     * Validation par l'administrateur. Le commentaire ne pourra plus être si
-     * VALIDE
+     * Validation par l'administrateur. Le commentaire ne pourra plus être
+     * signale siVALIDE
      */
     public boolean valider(int id) {
         return changerStatut(id, StatutCommentaire.SIGNALE, StatutCommentaire.VALIDE);
