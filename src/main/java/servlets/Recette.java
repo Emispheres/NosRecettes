@@ -8,6 +8,7 @@ import dao.DAOCommentaire;
 import dao.DAOFactory;
 import dao.DAORecette;
 import dao.DAOVote;
+import entites.StatutUtilisateur;
 import entites.Utilisateur;
 import entites.Vote;
 import jakarta.servlet.ServletException;
@@ -54,6 +55,9 @@ public class Recette extends HttpServlet {
         request.setAttribute("nombreVotes", daoVote.compterVotes(id));
         request.setAttribute("score", daoVote.calculerScore(id));
         request.setAttribute("commentaires", daoCommentaire.listerParRecette(id));
+        // Dit à la JSP s'il faut afficher les boutons de vote ou un message à la place
+        Utilisateur connecte = (Utilisateur) request.getSession().getAttribute("utilisateur");
+        request.setAttribute("etatVote", etatVote(recette, connecte));
         request.getRequestDispatcher("/WEB-INF/recette.jsp").forward(request, response);
 
     }
@@ -92,14 +96,41 @@ public class Recette extends HttpServlet {
         vote.setId_recette(id);
         vote.setVote(valeurVote);
 
-        if (!daoVote.existe(tempUser.getId(), id)) {
+        // On relit la recette en base pour connaître sa date (règle des 30 jours)
+        entites.Recette recette = daoRecette.read(id);
+        if (recette == null) {
+            response.sendError(HttpServletResponse.SC_NOT_FOUND);
+            return;
+        }
 
+        // Le vote n'est enregistré que si toutes les conditions sont réunies
+        // (recette de moins de 30 jours, pas déjà voté, pas l'auteur, pas l'admin)
+        if (etatVote(recette, tempUser).equals("PEUT_VOTER")) {
             daoVote.save(vote);
-
         }
 
         response.sendRedirect(request.getContextPath() + "/recette?id=" + id);
 
+    }
+
+ 
+    private String etatVote(entites.Recette recette, Utilisateur utilisateur) {
+        if (!recette.votable()) {
+            return "TERMINE";
+        }
+        if (utilisateur == null) {
+            return "VISITEUR";
+        }
+        if (utilisateur.getStatut() == StatutUtilisateur.ADMIN) {
+            return "ADMIN";
+        }
+        if (recette.getId_utilisateur() == utilisateur.getId()) {
+            return "AUTEUR";
+        }
+        if (daoVote.existe(utilisateur.getId(), recette.getId())) {
+            return "DEJA_VOTE";
+        }
+        return "PEUT_VOTER";
     }
 
 }

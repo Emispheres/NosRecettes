@@ -1,46 +1,70 @@
 <%-- 
-    Document   : nouveau
-    Created on : 5 oct. 2026, 14:28:54
+    Document   : home
+    Created on : 12 oct. 2026, 12:02:32
     Author     : Guillaume Vergnaud
 --%>
-
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <!DOCTYPE html>
-<html>
+<html lang="fr">
     <head>
-        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-        <title>Nouvelle Recette</title>
-        <link rel="stylesheet" href="./assets/style/style.css">
-        <link rel="stylesheet" href="./assets/style/form.css">
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Proposer une recette - Les Meilleures Recettes</title>
+        <link rel="stylesheet" href="<c:url value='/assets/style/style.css'/>">
     </head>
     <body>
-        <form method="post" action="nouvelleRecette" enctype="multipart/form-data">
-            <fieldset>
-                <legend>Inscription</legend>
-                <p>Vous pouvez vous inscrire via ce formulaire.</p>
-                <label for="titre">Titre<span class="mandatory">*</span></label>
-                <input type="text" id="titre" name="titre" value="<c:out value="${requestScope.recette.titre}"/>" size="20" maxlength="60" />
-                <span class="error">${requestScope.form.errors.titre}</span>
-                <label for="ingredients">Ingrédients<span class="mandatory">*</span></label>
-                <textarea type="text" id="ingredients" name="ingredients" value="<c:out value="${requestScope.recette.ingredients}"/>"></textarea>
-                <span class="error">${requestScope.form.errors.ingredients}</span>
-                <label for="difficulte">Difficulté<span class="mandatory">*</span></label>
-                <input type="number" min="1" max="5" id="difficulte" name="difficulte" value="<c:out value="${requestScope.recette.difficulte}"/>" />
-                <span class="error">${requestScope.form.errors.difficulte}</span>
-                
-                <label for="description">Description<span class="mandatory">*</span></label>
-                <textarea type="text" id="description" name="description" value="<c:out value="${requestScope.recette.description}"/>"></textarea>
-                <span class="error">${requestScope.form.errors.description}</span>
-                
-                <label for="photo">Photo<span class="mandatory">*</span></label>
-                <input type="file" name="photo" accept="image/*" />
-                <span class="error">${requestScope.form.errors.photo}</span>
-                
-                
-                <input type="submit" value="Envoyer" class="noLabel" />
-                <p>Les champs marqués d'un <span class="mandatory">*</span> sont obligatoires.</p>
-                <p class="${(empty requestScope.form.errors) ? 'success' : 'error'}">${requestScope.form.result}</p>
-            </fieldset>
-        </form>
+        
+        <main class="conteneur conteneur-etroit">
+            
+            <form class="formulaire" method="post" action="<c:url value='/nouvelleRecette'/>" enctype="multipart/form-data">
+                <h1>Proposer une recette</h1>
+                <p>Partagez votre recette avec la communauté. Elle pourra être votée pendant 30 jours.</p>
+
+                <div class="champ">
+                    <label for="titre">Titre <span class="mandatory">*</span></label>
+                    <input type="text" id="titre" name="titre" maxlength="60"
+                           value='<c:out value="${requestScope.recette.titre}"/>'>
+                    <span class="error">${requestScope.form.errors.titre}</span>
+                </div>
+
+                <div class="champ">
+                    <label for="ingredients">Ingrédients <span class="mandatory">*</span></label>
+                    <textarea id="ingredients" name="ingredients" rows="5"
+                              placeholder="Un ingrédient par ligne"><c:out value="${requestScope.recette.ingredients}"/></textarea>
+                    <span class="error">${requestScope.form.errors.ingredients}</span>
+                </div>
+
+                <div class="champ">
+                    <label for="difficulte">Difficulté <span class="mandatory">*</span></label>
+                    <select id="difficulte" name="difficulte">
+                        <option value="">Choisir une difficulté</option>
+                        <c:forEach begin="1" end="5" var="i">
+                            <option value="${i}" ${requestScope.recette.difficulte == i ? 'selected' : ''}>${i} / 5</option>
+                        </c:forEach>
+                    </select>
+                    <span class="error">${requestScope.form.errors.difficulte}</span>
+                </div>
+
+                <div class="champ">
+                    <label for="description">Description de la recette <span class="mandatory">*</span></label>
+                    <textarea id="description" name="description" rows="8"
+                              placeholder="Décrivez les étapes de la préparation"><c:out value="${requestScope.recette.description}"/></textarea>
+                    <span class="error">${requestScope.form.errors.description}</span>
+                </div>
+
+                <div class="champ">
+                    <label for="photo">Photo (facultative)</label>
+                    <input type="file" id="photo" name="photo" accept="image/*">
+                    <span class="error">${requestScope.form.errors.photo}</span>
+                </div>
+
+                <button type="submit" class="bouton">Publier la recette</button>
+                <p class="aide">Les champs marqués d'un <span class="mandatory">*</span> sont obligatoires.</p>
+
+                <c:if test="${!empty requestScope.form.errors}">
+                    <p class="message error"><c:out value="${requestScope.form.result}"/></p>
+                </c:if>
+            </form>
+        </main>
     </body>
 </html>

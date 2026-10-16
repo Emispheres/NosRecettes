@@ -88,7 +88,7 @@ public class DAOUtilisateur extends DAO<Utilisateur> {
     }
 
     private boolean changerStatut(int id, StatutUtilisateur ancien, StatutUtilisateur nouveau) {
-        String sql = "UPDATE" + table + "SET statut = ? WHERE " + id_field + " = ? AND statut = ?";
+        String sql = "UPDATE " + table + " SET statut = ? WHERE " + id_field + " = ? AND statut = ?";
         try (PreparedStatement stmt = DBConnection.getConnection().prepareStatement(sql)) {
             stmt.setString(1, nouveau.name());
             stmt.setInt(2, id);

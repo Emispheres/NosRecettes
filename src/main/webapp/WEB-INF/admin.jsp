@@ -12,9 +12,9 @@
         <title>Administration</title>
         <link rel="stylesheet" href="<c:url value='/assets/style/style.css'/>"
     </head>
-     <body>
+    <body>
         <h1>Administration</h1>
-        
+
         <h2>Recettes</h2>
         <c:if test="${empty requestScope.recettes}">
             <p>Aucune recette.</p>
@@ -22,7 +22,7 @@
         <c:if test="${!empty requestScope.recettes}">
             <table>
                 <tr><th>Titre</th><th>Date</th><th>Auteur (n°)</th><th>Actions</th></tr>
-                <c:forEach items="${requestScope.recettes}" var="recette">
+                        <c:forEach items="${requestScope.recettes}" var="recette">
                     <tr>
                         <td><c:out value="${recette.titre}"/></td>
                         <td><c:out value="${recette.date}"/></td>
@@ -40,8 +40,8 @@
                 </c:forEach>
             </table>
         </c:if>
-            
-            
+
+
         <h2>Commentaires</h2>
         <c:if test="${empty requestScope.commentairesSignales}">
             <p>Aucun commentaire signalé.</p>
@@ -49,13 +49,13 @@
         <c:if test="${!empty requestScope.commentairesSignales}">
             <table>
                 <tr><th>Auteur</th><th>Commentaire</th><th>Recette</th><th>Actions</th></tr>
-                <c:forEach items="${requestScope.commentairesSignales}" var="commentaire">
+                        <c:forEach items="${requestScope.commentairesSignales}" var="commentaire">
                     <tr>
                         <td><c:out value="${commentaire.emailAuteur}"/></td>
                         <td><c:out value="${commentaire.contenu}"/></td>
                         <td><a href="<c:url value='/recette'><c:param name='id' value='${commentaire.idRecette}'/></c:url>">Voir la recette</a></td>
-                        <td>
-                            <form method="post" action="<c:url value='/admin'/>" style="display:inline">
+                            <td>
+                                <form method="post" action="<c:url value='/admin'/>" style="display:inline">
                                 <input type="hidden" name="action" value="validerCommentaire">
                                 <input type="hidden" name="id" value="${commentaire.id}">
                                 <input type="submit" value="Valider">
@@ -71,7 +71,7 @@
                 </c:forEach>
             </table>
         </c:if>
-            
+
         <h2>Inscrits</h2>
         <c:if test="${empty requestScope.utilisateurs}">
             <p>Aucun inscrit.</p>
@@ -79,13 +79,11 @@
         <c:if test="${!empty requestScope.utilisateurs}">
             <table>
                 <tr><th>Email</th><th>Statut</th><th>Actions</th></tr>
-                <c:forEach items="${requestScope.utilisateurs}" var="utilisateur">
+                        <c:forEach items="${requestScope.utilisateurs}" var="utilisateur">
                     <tr>
                         <td><c:out value="${utilisateur.email}"/></td>
                         <td><c:out value="${utilisateur.statut}"/></td>
                         <td>
-                            <%-- statut.name() = nom technique de l'enum (ACTIF...),
-                                 alors que ${utilisateur.statut} affiche le libellé ("Actif") --%>
                             <c:set var="statut" value="${utilisateur.statut.name()}"/>
 
                             <c:if test="${statut == 'ACTIF'}">
@@ -102,7 +100,6 @@
                                     <input type="submit" value="Réactiver">
                                 </form>
                             </c:if>
-                            <%-- Un compte supprimé n'a plus aucun bouton --%>
                             <c:if test="${statut == 'ACTIF' || statut == 'DESACTIVE'}">
                                 <form method="post" action="<c:url value='/admin'/>" style="display:inline"
                                       onsubmit="return confirm('Supprimer ce compte ? Il ne pourra plus se réinscrire.');">
