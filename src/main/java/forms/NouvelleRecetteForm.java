@@ -23,7 +23,7 @@ public class NouvelleRecetteForm extends BaseForm {
     private static final String DIFFICULTE = "difficulte";
     private static final String DESCRIPTION = "description";
     private static final String PHOTO = "photo";
-    private static final String PHOTO_PATH = "/home/stag/Images/recettes";
+    private static final String PHOTO_PATH = "/assets/images";
     
     
     // Méthode principale
@@ -98,15 +98,16 @@ public class NouvelleRecetteForm extends BaseForm {
             try {
                 Part part = request.getPart(PHOTO);
                 String fileName = getFileName(part);
-                String fullPath = PHOTO_PATH + File.separator + fileName;
+                String fullPath = request.getServletContext().getRealPath(PHOTO_PATH) + File.separator + fileName;
                 part.write(fullPath);
                 recette.setPhoto(fileName);
+                System.out.println(fullPath);
             }
             catch (IOException | ServletException ex) {
                 System.getLogger(NouvelleRecetteForm.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
             }
             
-            System.out.println(recette);
+            System.out.println(recette.getPhoto());
             DAOFactory.DAOR().save(recette);
             
             
