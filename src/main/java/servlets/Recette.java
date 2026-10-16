@@ -90,11 +90,6 @@ public class Recette extends HttpServlet {
             return;
         }
         
-        // ligne verification
-        System.out.println("le post fonctionne?=" + tempUser.getId() + 
-                ", recette=" + id + ", vote=" + valeurVote);
-        System.out.println("existe = " + daoVote.existe(tempUser.getId(), id));
-        
         vote.setId_utilisateur(tempUser.getId());
         vote.setId_recette(id);
         vote.setVote(valeurVote);

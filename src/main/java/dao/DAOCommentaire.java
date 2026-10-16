@@ -92,7 +92,6 @@ public class DAOCommentaire extends DAO<Commentaire> {
         return changerStatut(id, StatutCommentaire.SIGNALE, StatutCommentaire.VALIDE);
     }
 
-    // Le test sur l'ancien statut est dans le WHERE : l'opération est atomique
     private boolean changerStatut(int id, StatutCommentaire ancien, StatutCommentaire nouveau) {
         String sql = "UPDATE " + table + " SET statut = ? WHERE " + id_field + " = ? AND statut = ?";
         try (PreparedStatement stmt = DBConnection.getConnection().prepareStatement(sql)) {
