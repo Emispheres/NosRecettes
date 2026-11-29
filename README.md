@@ -1,4 +1,4 @@
-# NosRecettes (Les Meilleures Recettes)
+# NosRecettes
 
 Site communautaire de recettes de cuisine avec système de vote et de modération.
 Projet de formation (Concepteur Développeur d'Applications, LDNR, 2026) réalisé **en équipe** avec Git et GitLab.
