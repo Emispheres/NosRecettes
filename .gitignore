@@ -1,1 +1,4 @@
 /target/
+
+# Configuration locale (identifiants de base de données) : ne pas versionner
+src/main/resources/db.properties

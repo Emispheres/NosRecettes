@@ -1,18 +1,20 @@
 package bdd;
 
+import java.io.IOException;
+import java.io.InputStream;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
+import java.util.Properties;
 
 /**
+ * Connexion à la base de données. Les paramètres sont lus dans le fichier
+ * db.properties (voir db.properties.example), qui n'est pas versionné.
  *
  * @author Guillaume Vergnaud
  */
 public final class DBConnection {
     private static Connection connection;
-    private static final String url = "jdbc:mariadb://localhost:3306/ma_base",
-    user="votre_identifiant",
-    password="votre_mot_de_passe";
     
     private DBConnection() {}
 
@@ -21,13 +23,19 @@ public final class DBConnection {
             return connection;
         }
         else {
-            try {
+            try (InputStream in = DBConnection.class.getClassLoader().getResourceAsStream("db.properties")) {
+                if(in == null) {
+                    throw new IOException("Fichier db.properties introuvable : copier db.properties.example en db.properties");
+                }
+                Properties props = new Properties();
+                props.load(in);
                 Class.forName("org.mariadb.jdbc.Driver");
-                connection = DriverManager.getConnection(url, user, password);
+                String url = props.getProperty("url") + props.getProperty("dbname");
+                connection = DriverManager.getConnection(url, props.getProperty("user"), props.getProperty("password"));
                 System.out.println("Connexion établie.");
                 return connection;
             }
-            catch(ClassNotFoundException | SQLException ex) {
+            catch(ClassNotFoundException | SQLException | IOException ex) {
                 throw new DBConnectionException(ex);
             }
         }
